@@ -34,3 +34,17 @@ Tests use the built-in `node:test` runner and assert against the live server on 
 - Design polish and branding.
 
 These will be added in later milestones.
+
+## Hosting
+
+The stack runs with `network_mode: host` behind the host-level Traefik, mirroring the existing webapp container. It listens on **port 8090** (`PORT` env), because 8080 is the current webapp and 8081 its admin listener.
+
+Traefik routes `play.streambox.space` to `127.0.0.1:8090` by way of the container labels; there are no published ports.
+
+Check the port is free on the host before first start:
+
+```bash
+ss -ltnp | grep -E ':(8080|8081|8090)\b'
+```
+
+If the host firewall does not already restrict 8080/8081 to Traefik, it must do the same for 8090 — with host networking there is no docker-proxy in front of the port.

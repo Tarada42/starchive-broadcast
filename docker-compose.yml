@@ -2,6 +2,9 @@ services:
   broadcast:
     build: .
     restart: unless-stopped
+    # The existing webapp runs with host networking behind the host-level Traefik,
+    # so this stack matches that pattern: no published ports, no bridge network.
+    network_mode: host
     read_only: true
     tmpfs:
       - /tmp
@@ -9,11 +12,13 @@ services:
       - no-new-privileges:true
     mem_limit: 256m
     environment:
-      - PORT=8080
+      - PORT=8090
+      - HOST=0.0.0.0
     labels:
       # Router and service names must be unique per Traefik stack.
       - 'traefik.enable=true'
       - 'traefik.http.routers.broadcast.rule=Host(`play.streambox.space`)'
       - 'traefik.http.routers.broadcast.entrypoints=websecure'
       - 'traefik.http.routers.broadcast.tls.certresolver=letsencrypt'
-      - 'traefik.http.services.broadcast.loadbalancer.server.port=8080'
+      - 'traefik.http.services.broadcast.loadbalancer.server.port=8090'
+      # 8090 rather than 8080: the existing webapp already owns 8080 and its admin 8081.

@@ -6,19 +6,30 @@ import { dirname, join } from "node:path";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const PORT = process.env.PORT || 8080;
-const VERSION = process.env.npm_package_version || "0.1.0";
+const PORT = Number(process.env.PORT || 8080);
+const HOST = process.env.HOST || "0.0.0.0";
+const pkg = JSON.parse(readFileSync(join(__dirname, "package.json"), "utf8"));
+const VERSION = pkg.version;
 
 // Placeholder roster data. Replace with a real store or upstream API later.
 const roster = JSON.parse(readFileSync(join(__dirname, "data", "djs.json"), "utf8"));
 
 const app = express();
+app.disable("x-powered-by");
 
 // Security headers
 app.use((req, res, next) => {
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' https://starchive.streambox.space; frame-src https://www.twitch.tv;"
+    [
+      "default-src 'self'",
+      "img-src 'self' https://starchive.streambox.space",
+      "frame-src https://www.twitch.tv",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "object-src 'none'",
+    ].join("; ") + ";"
   );
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -32,8 +43,11 @@ app.use(
     setHeaders: (res, path) => {
       if (path.endsWith(".html")) {
         res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      } else if (/\.(css|js)$/.test(path)) {
+        // unversioned filenames: revalidate so a deploy is picked up immediately
+        res.setHeader("Cache-Control", "no-cache");
       } else {
-        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        res.setHeader("Cache-Control", "public, max-age=604800");
       }
     },
   })
@@ -59,8 +73,8 @@ app.use((req, res) => {
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  app.listen(PORT, () => {
-    console.log(`STArchive Broadcast listening on port ${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`STArchive Broadcast listening on ${HOST}:${PORT}`);
   });
 }
 
