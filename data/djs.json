@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dj-nova",
+    "name": "DJ Nova",
+    "avatar": "https://starchive.streambox.space/avatars/nova.png",
+    "twitch": "djnovaradio",
+    "genre": "deep house",
+    "followers": 1240
+  },
+  {
+    "id": "wax-hound",
+    "name": "Wax Hound",
+    "avatar": "https://starchive.streambox.space/avatars/wax.png",
+    "twitch": "waxhoundmusic",
+    "genre": "vinyl jazz",
+    "followers": 856
+  },
+  {
+    "id": "pixel-pulse",
+    "name": "Pixel Pulse",
+    "avatar": "https://starchive.streambox.space/avatars/pixel.png",
+    "twitch": "pixelpulsefm",
+    "genre": "synthwave",
+    "followers": 2103
+  }
+]

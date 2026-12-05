@@ -1,0 +1,19 @@
+services:
+  broadcast:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    environment:
+      - PORT=8080
+    labels:
+      # Router and service names must be unique per Traefik stack.
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.broadcast.rule=Host(`play.streambox.space`)'
+      - 'traefik.http.routers.broadcast.entrypoints=websecure'
+      - 'traefik.http.routers.broadcast.tls.certresolver=letsencrypt'
+      - 'traefik.http.services.broadcast.loadbalancer.server.port=8080'

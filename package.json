@@ -1,0 +1,17 @@
+{
+  "name": "starchive-broadcast",
+  "version": "0.1.0",
+  "description": "P0 skeleton for the STArchive Broadcast streaming front end.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
