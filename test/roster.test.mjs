@@ -1,6 +1,41 @@
+import http from "node:http";
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert";
-import { app } from "../server.mjs";
+
+// Configure environment before the app module is evaluated.
+process.env.MAX_STREAMS_PER_IP = "2";
+process.env.MAX_CONCURRENT_STREAMS = "10";
+
+// Stub upstream server: serves the live-state endpoint and the HQ stream endpoint.
+const upstreamSockets = new Set();
+const upstreamRequests = new Set();
+const upstream = await new Promise((resolve) => {
+  const s = http.createServer((req, res) => {
+    upstreamRequests.add(req.url);
+    if (req.url === "/api/live") {
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify([]));
+      return;
+    }
+    // Any other path is treated as an HQ stream that stays open.
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "audio/mpeg");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("X-Accel-Buffering", "no");
+    res.write(Buffer.from([0xff, 0xfb, 0x90, 0x00])); // dummy MP3 frame header
+    // Intentionally keep the response open so the relay counts it as active.
+  });
+  s.on("connection", (socket) => {
+    upstreamSockets.add(socket);
+    socket.on("close", () => upstreamSockets.delete(socket));
+  });
+  s.listen(0, "127.0.0.1", () => resolve(s));
+});
+const upstreamPort = upstream.address().port;
+process.env.LIVE_STATE_URL = `http://127.0.0.1:${upstreamPort}/api/live`;
+process.env.STREAM_UPSTREAM_URL = `http://127.0.0.1:${upstreamPort}`;
+
+const { app } = await import("../server.mjs");
 
 let server;
 let baseUrl;
@@ -8,7 +43,7 @@ let baseUrl;
 describe("STArchive Broadcast server", () => {
   before(() => {
     return new Promise((resolve, reject) => {
-      server = app.listen(0, (err) => {
+      server = app.listen(0, "127.0.0.1", (err) => {
         if (err) {
           reject(err);
           return;
@@ -20,8 +55,14 @@ describe("STArchive Broadcast server", () => {
     });
   });
 
-  after(() => {
-    return new Promise((resolve) => server.close(resolve));
+  after(async () => {
+    // Tear down all open upstream sockets first so pending relays error out
+    // instead of waiting for their 30 s upstream timeout.
+    for (const socket of upstreamSockets) {
+      try { socket.destroy(); } catch {}
+    }
+    await new Promise((resolve) => upstream.close(resolve));
+    await new Promise((resolve) => server.close(resolve));
   });
 
   it("returns ok from /healthz", async () => {
@@ -33,19 +74,77 @@ describe("STArchive Broadcast server", () => {
     assert.ok(typeof body.version === "string" && body.version.length > 0);
   });
 
-  it("returns three roster entries with expected keys", async () => {
+  it("returns roster entries with all expected fields and a live flag", async () => {
     const res = await fetch(`${baseUrl}/api/roster`);
     assert.strictEqual(res.status, 200);
     const body = await res.json();
     assert.ok(Array.isArray(body));
-    assert.strictEqual(body.length, 3);
+    assert.ok(body.length > 0, "roster should not be empty");
 
-    const expectedKeys = ["id", "name", "avatar", "twitch", "genre", "followers"];
+    const expectedKeys = ["id", "name", "avatar", "twitch", "genre", "followers", "live"];
     for (const entry of body) {
       for (const key of expectedKeys) {
         assert.ok(key in entry, `expected key ${key} in entry ${JSON.stringify(entry)}`);
       }
+      assert.strictEqual(typeof entry.live, "boolean");
     }
+  });
+
+  it("sets CSP header containing Twitch frame-src", async () => {
+    const res = await fetch(`${baseUrl}/healthz`);
+    const csp = res.headers.get("content-security-policy");
+    assert.ok(csp.includes("frame-src https://www.twitch.tv"));
+  });
+
+  it("returns 404 for /stream/:dj when the DJ is unknown and does not contact upstream", async () => {
+    upstreamRequests.clear();
+    const res = await fetch(`${baseUrl}/stream/not-a-real-dj`);
+    assert.strictEqual(res.status, 404);
+    assert.ok(
+      !Array.from(upstreamRequests).some((url) => url.includes("not-a-real-dj")),
+      "upstream should not be contacted for unknown DJs"
+    );
+  });
+
+  it("returns 404 for an unknown deep link", async () => {
+    const res = await fetch(`${baseUrl}/totally-unknown-dj`);
+    assert.strictEqual(res.status, 404);
+    const body = await res.json();
+    assert.strictEqual(body.error, "Not found");
+  });
+
+  it("serves index.html for a known DJ deep link", async () => {
+    const res = await fetch(`${baseUrl}/viciouscode`);
+    assert.strictEqual(res.status, 200);
+    const contentType = res.headers.get("content-type");
+    assert.ok(contentType && contentType.includes("text/html"));
+    const body = await res.text();
+    assert.ok(body.includes("<html"));
+    assert.ok(body.includes("STArchive Broadcast"));
+  });
+
+  it("returns 429 when the per-IP stream limit is exceeded", async () => {
+    const knownDj = "viciouscode";
+    const held = [];
+    // Open the maximum number of streams allowed per IP.
+    for (let i = 0; i < 2; i += 1) {
+      const ctrl = new AbortController();
+      const promise = fetch(`${baseUrl}/stream/${knownDj}`, { signal: ctrl.signal })
+        .then((res) => ({ res, ctrl }))
+        .catch((err) => ({ err, ctrl }));
+      held.push({ promise, ctrl });
+    }
+    const opened = await Promise.all(held.map((h) => h.promise));
+    for (const result of opened) {
+      assert.ok(!result.err, `stream should open without error: ${result.err}`);
+      assert.strictEqual(result.res.status, 200, "stream should return 200");
+    }
+
+    // The next request from the same IP must be rate limited.
+    const blocked = await fetch(`${baseUrl}/stream/${knownDj}`);
+    assert.strictEqual(blocked.status, 429);
+    const retry = blocked.headers.get("retry-after");
+    assert.ok(retry, "expected Retry-After header on 429");
   });
 
   it("returns 404 for an unknown path", async () => {
@@ -53,11 +152,5 @@ describe("STArchive Broadcast server", () => {
     assert.strictEqual(res.status, 404);
     const body = await res.json();
     assert.strictEqual(body.error, "Not found");
-  });
-
-  it("sets CSP header containing Twitch frame-src", async () => {
-    const res = await fetch(`${baseUrl}/healthz`);
-    const csp = res.headers.get("content-security-policy");
-    assert.ok(csp.includes("frame-src https://www.twitch.tv"));
   });
 });

@@ -1,26 +1,686 @@
 [
-  {
-    "id": "dj-nova",
-    "name": "DJ Nova",
-    "avatar": "https://starchive.streambox.space/avatars/nova.png",
-    "twitch": "djnovaradio",
-    "genre": "deep house",
-    "followers": 1240
-  },
-  {
-    "id": "wax-hound",
-    "name": "Wax Hound",
-    "avatar": "https://starchive.streambox.space/avatars/wax.png",
-    "twitch": "waxhoundmusic",
-    "genre": "vinyl jazz",
-    "followers": 856
-  },
-  {
-    "id": "pixel-pulse",
-    "name": "Pixel Pulse",
-    "avatar": "https://starchive.streambox.space/avatars/pixel.png",
-    "twitch": "pixelpulsefm",
-    "genre": "synthwave",
-    "followers": 2103
-  }
+ {
+  "id": "adamrackham",
+  "name": "AdamRackham",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/970a0cb4-0abf-41b2-87fa-808592c15394-profile_image-300x300.png",
+  "twitch": "adamrackham",
+  "genre": null,
+  "followers": null,
+  "bio": null
+ },
+ {
+  "id": "andy_gravity",
+  "name": "Andy_Gravity",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/add1651e-fcf5-47ef-a3d0-29bacbefb99e-profile_image-300x300.png",
+  "twitch": "andy_gravity",
+  "genre": null,
+  "followers": null,
+  "bio": "I’m a drum and bass DJ from Maine, USA. I've been DJing since 2003. Come by and listen to some sick drum and bass and shoot the sh#%!! I get to talk to my friends , play my favorite tunes, and make new friends on this wonderful journey."
+ },
+ {
+  "id": "baylightbrew",
+  "name": "baylightbrew",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/7a208590-a834-4c92-ae92-991db0207bf6-profile_image-300x300.png",
+  "twitch": "baylightbrew",
+  "genre": null,
+  "followers": null,
+  "bio": "Baylight is a Swedish homebrewer with a passion for quality beer. Baylight is also if you dont know it already, a former DJ who played mixed genre in the early 90s until a bit into 2000. From new friends here on twitch, he was asked to pick up his DJing again. So here he is... Enyoy bayers👈"
+ },
+ {
+  "id": "beatmixxtv",
+  "name": "BeatmixxTV",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/765b076b-a644-4573-8332-d9ed8ab0b010-profile_image-300x300.png",
+  "twitch": "beatmixxtv",
+  "genre": null,
+  "followers": null,
+  "bio": "Beatmixx wants to see you dance 🦋Join and let the music take control"
+ },
+ {
+  "id": "blaugrana",
+  "name": "Blaugrana",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/2aca0203-9e00-43f9-91a6-829238632b7c-profile_image-300x300.png",
+  "twitch": "blaugrana",
+  "genre": null,
+  "followers": null,
+  "bio": "I'm an old school radio RF/audio engineer, now a sysadmin that loves video games and EDM music! Loves to party and vibe in FFXIV clubs as well as our own Clowder Club (Crystal, Balmung, Mist, W19, P5. https://linktr.ee/blaugrana8"
+ },
+ {
+  "id": "burner71",
+  "name": "burner71",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c11c75f2-a68c-40d5-9449-45896ce322b9-profile_image-300x300.png",
+  "twitch": "burner71",
+  "genre": null,
+  "followers": null,
+  "bio": "  "
+ },
+ {
+  "id": "bwprincess",
+  "name": "bwprincess",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/1736fb7d-404d-4bfb-9153-1e6c7ca807bb-profile_image-300x300.png",
+  "twitch": "bwprincess",
+  "genre": null,
+  "followers": null,
+  "bio": "Progressive House DJ and music addict. I started dabbling with the decks in 2022, learned to DJ at Club Ready DJ School since February 2024. I spin a lot of progressive & melodic house/ techno/ breaks. "
+ },
+ {
+  "id": "catch22",
+  "name": "Catch22",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/9cccd52f-5f84-4666-9d4b-ffe53b0f9e6b-profile_image-300x300.png",
+  "twitch": "catch22",
+  "genre": null,
+  "followers": null,
+  "bio": "Boomer Mixing Boomer Plates, Syrup Spundays "
+ },
+ {
+  "id": "chrisshawofficial",
+  "name": "ChrisShawOfficial",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a0298346-23dc-4af7-a3a4-a9cf5afc57fe-profile_image-300x300.png",
+  "twitch": "chrisshawofficial",
+  "genre": null,
+  "followers": null,
+  "bio": "| Live  'Uplifting Utopia' on the ChrisShawOfficial Twitch Channel |  For the best in uplifting trance LIVE | Contact: chris@upliftingutopia.live"
+ },
+ {
+  "id": "colins80sroadshow",
+  "name": "colins80sroadshow",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/100875a1-bfb2-4080-9bed-0366521f7feb-profile_image-300x300.png",
+  "twitch": "colins80sroadshow",
+  "genre": null,
+  "followers": null,
+  "bio": "An authentic 80s dj who started djing in the late 80s and found twitch during lockdown . I love to play vinyl & Videos"
+ },
+ {
+  "id": "davemaco1",
+  "name": "davemaco1",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/1eab6fda-db91-414c-b22b-c453ef2c0ab9-profile_image-300x300.png",
+  "twitch": "davemaco1",
+  "genre": null,
+  "followers": null,
+  "bio": null
+ },
+ {
+  "id": "davidmuthahfunkinanthony",
+  "name": "DavidMuthahFunkinAnthony",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/140e507a-0e1d-4a6b-938b-53e218086d24-profile_image-300x300.png",
+  "twitch": "davidmuthahfunkinanthony",
+  "genre": null,
+  "followers": null,
+  "bio": "This is a safe warm space full of love and friendly people. The pretty music is always curated from my heart and soul. Come join our small fam that has united from all corner of the Earth. You will be welcomed with open arms and your ears will feel the love I broadcast to you all. See you soon!"
+ },
+ {
+  "id": "deejaybuffoon",
+  "name": "DeeJayBuffoon",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/97459ef4-1d3c-4efd-aa97-755899c01afc-profile_image-300x300.png",
+  "twitch": "deejaybuffoon",
+  "genre": null,
+  "followers": null,
+  "bio": "Genre: Pop, Disko, 80'er, 90'er, Mainstream, Dancecharten, Airplay, Dansk musik"
+ },
+ {
+  "id": "dj_antox",
+  "name": "DJ_ANTOX",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc094438-8f1a-402e-88a1-34e08e36dba3-profile_image-300x300.jpg",
+  "twitch": "dj_antox",
+  "genre": null,
+  "followers": null,
+  "bio": "multi genre dj from Cornwall in the S.W. of England i have a preference for playing progressive psytrance and i also play classic and hard trance, techno, hard house and have just recently started playing dnb.i play various formats also vinyl, cds, time code vinyl and controler."
+ },
+ {
+  "id": "dj_delirious",
+  "name": "dj_delirious",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/4dc5ada1-c1d5-4371-8178-59e825aa0cbe-profile_image-300x300.png",
+  "twitch": "dj_delirious",
+  "genre": null,
+  "followers": null,
+  "bio": "I have been mixing for nearly a quarter of my life, I use to play the clubs but now I just mix for fun. My main styles are breakbeat old skool, jungle,hard house, hardcore but I play a lot of house vibes here https://www.twitch.tv/delirious_housevibes"
+ },
+ {
+  "id": "dj_quick_",
+  "name": "DJ_QUICK_",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/15651dbd-60c9-4b7e-ac58-f74478c9231c-profile_image-300x300.png",
+  "twitch": "dj_quick_",
+  "genre": null,
+  "followers": null,
+  "bio": "🎧🎤🎚🔊 Classic Trance, Timeless Vibes🎶Streaming live from my studio in Wales UK. I bring you the golden era of Trance – Playing Anthems from 1996–2006. If you’re passionate about euphoric melodies, driving beats, and that unforgettable energy from back in the day, you’ve found your home!  TeamST"
+ },
+ {
+  "id": "dj_simonsayz",
+  "name": "DJ_SimonSayz",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/5e8ac03b-85fd-4f84-b682-0e3042b9dd10-profile_image-300x300.png",
+  "twitch": "dj_simonsayz",
+  "genre": null,
+  "followers": null,
+  "bio": "Welcome to the Kitchen 🎧🔥Bringing you live mixes across Deep, Progressive, Trance, Techno, and Hardstyle. No pre-packaged sets—just fresh tracks, good energy, and solid vibes. Turn it up and let’s cook. 🍳🎶"
+ },
+ {
+  "id": "dj_td",
+  "name": "DJ_TD",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/62b7eebf-efca-4024-a744-3bcd9c6e9114-profile_image-300x300.png",
+  "twitch": "dj_td",
+  "genre": null,
+  "followers": null,
+  "bio": "What can I say I'm on old fart who likes Trance, Dance and mostly any kind of music. I started DJ back in the 80's, but then stopped as life took over and now I'm back again spinning."
+ },
+ {
+  "id": "dj_yula",
+  "name": "DJ_Yula",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b4133043-0be7-43f8-a94c-1ce617ba8cc3-profile_image-300x300.jpeg",
+  "twitch": "dj_yula",
+  "genre": null,
+  "followers": null,
+  "bio": "■Canadian Dj■Producer■Kamui Trance Radio "
+ },
+ {
+  "id": "dj2bhappy",
+  "name": "DJ2bHappy",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/80f06bc2-172f-4ce7-adc4-8d83d3565743-profile_image-300x300.png",
+  "twitch": "dj2bhappy",
+  "genre": null,
+  "followers": null,
+  "bio": "2b Happy from Los Angeles. Representing Scarred Digital & SSU Recordings!  one of the only djs in the world to be signed to 2 labels as a dj only! catch me playing happy hardcore, hardcore, dnb, jungle, break beat hardcore, frenchcore, hardtek, jungletek, hard house, breaks, psy trance, ska and punk"
+ },
+ {
+  "id": "djbasscrasher",
+  "name": "djbasscrasher",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/5c0fd79a-1963-4930-92b7-131378c2e3cd-profile_image-300x300.png",
+  "twitch": "djbasscrasher",
+  "genre": null,
+  "followers": null,
+  "bio": "Owner of team Twitch DJs (TDJs). Melbourne Nightclub DJ of 35 years specializing in Trance Classics, Hard Trance, Hard House, Electro House & Eurodance. Please feel free to add me on my socials for details of up coming nightclub sets and Twitch live sets. Enjoy the vibes :)"
+ },
+ {
+  "id": "djcquence",
+  "name": "DJCquence",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/72c0a5de-5b68-436a-b52e-f161bd1362f9-profile_image-300x300.png",
+  "twitch": "djcquence",
+  "genre": null,
+  "followers": null,
+  "bio": "Based in Brisbane, Australia, I'm a DJ from the club scene in the late 90s to early 00s who still loves a mix. I play between house and trance from the last 30 years. "
+ },
+ {
+  "id": "djcti",
+  "name": "DjCTi",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/47ed32a8-4fec-4b2a-8f71-ec9ed101fd3a-profile_image-300x300.png",
+  "twitch": "djcti",
+  "genre": null,
+  "followers": null,
+  "bio": "I play mostly trance but also hard house, bounce, hands up, hardstyle & hardcore. Join me for fun in the chatroom.  I'm known for playing long sets & fun channel point redeems. Team member of; Stellar Transmissions, Tr!p Collective, RSK, TDJs, Sacred Vibrations & Trance Addicts. I also DJ at events."
+ },
+ {
+  "id": "djgamma1",
+  "name": "DjGamma1",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a109f392-c1c0-4742-a038-bf5cf0111aaa-profile_image-300x300.png",
+  "twitch": "djgamma1",
+  "genre": null,
+  "followers": null,
+  "bio": "Dj for Houz of Breaks & Twitch DJ’S Started Djing in 2016 but have had the passion of music since school. I enjoy playing breakbeats, house music all sub genres, techno and trance. Most always doing b2b with @djphunky_phin"
+ },
+ {
+  "id": "djjohnnyp2020",
+  "name": "DJJohnnyP2020",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/73d4de32-ce57-4ef3-b927-3a1e36fa2e9c-profile_image-300x300.jpeg",
+  "twitch": "djjohnnyp2020",
+  "genre": null,
+  "followers": null,
+  "bio": "🎧 Scotland's Home of Retro Music! 🎶 Live 80s Video Mix Fridays, 90s Dance Nights, quizzes, bingo, requests and a friendly community. Proud member of Stellar Transmissions. Join us live and relive the soundtrack of your life!"
+ },
+ {
+  "id": "djnethalin",
+  "name": "DJNethalin",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c24495e6-ba0a-4e9e-97e8-767e9cdfb251-profile_image-300x300.jpeg",
+  "twitch": "djnethalin",
+  "genre": null,
+  "followers": null,
+  "bio": "Hey, I'm Nethalin from the UK. I'm a multi-genre DJ & I have recently started my journey into music production. I'm also Nephilim of Ravens Retreat Dota 2 Guild           Stop by & say hello if you see me live 🙂"
+ },
+ {
+  "id": "djog3",
+  "name": "DjOg3",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/407d858c-4181-492d-949a-14966beb9a2c-profile_image-300x300.png",
+  "twitch": "djog3",
+  "genre": null,
+  "followers": null,
+  "bio": "The most Underrated DJ on Twitch.. "
+ },
+ {
+  "id": "djpsyclone",
+  "name": "djpsyclone",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/63a2e67e-7b7c-4384-be6c-4c5623928eed-profile_image-300x300.png",
+  "twitch": "djpsyclone",
+  "genre": null,
+  "followers": null,
+  "bio": "I am a Winnipeg DJ who does Psytrance, techno and house. My goal is to bring progressive psytrance into my city. All my information and social medias are on my site http://timrecksiedler.wixsite.com/djpsyclone "
+ },
+ {
+  "id": "djsigvaldason",
+  "name": "DJSigvaldason",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/96261cfc-a16a-42e0-9a10-8ff656151268-profile_image-300x300.png",
+  "twitch": "djsigvaldason",
+  "genre": null,
+  "followers": null,
+  "bio": "DJ Sigvaldason is a Copenhagen-based Trance DJ & Producer with Icelandic roots. Host of the weekly radio show Trance to the People, delivering uplifting trance, progressive trance, psytrance and peak-time energy. Expect melodic journeys, driving rhythms and powerful trance vibes."
+ },
+ {
+  "id": "djsoo",
+  "name": "DJSoo",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/75d81695-98d1-4202-8b6c-64569e47d838-profile_image-300x300.png",
+  "twitch": "djsoo",
+  "genre": null,
+  "followers": null,
+  "bio": "I mainly do music stuff"
+ },
+ {
+  "id": "djweerisky",
+  "name": "DJweeRISKY",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/58fa8e66-cc98-4030-a723-befa477226c9-profile_image-300x300.png",
+  "twitch": "djweerisky",
+  "genre": null,
+  "followers": null,
+  "bio": "DJweeRisky, from Scotland. I host two weekly shows. Every Saturday around 9pm GMT we play the very best tracks from the 1990's, and then on Sunday we have the Retro Rewind where focus on the best tracks from the 1980's but also take requests from other decades. "
+ },
+ {
+  "id": "djxwahya",
+  "name": "djxwahya",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/fe5c4bc4-1bd3-48ab-8a66-930bb6f5a93d-profile_image-300x300.png",
+  "twitch": "djxwahya",
+  "genre": null,
+  "followers": null,
+  "bio": "Wahya (why-ya) (open format dj) Native American DJ Coming from the 253, this wolf loves to play nothing but bangers from start to finish. "
+ },
+ {
+  "id": "dmdippingsauce",
+  "name": "DMdippingsauce",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/dmdippingsauce-profile_image-137fab275cfdae62-300x300.png",
+  "twitch": "dmdippingsauce",
+  "genre": null,
+  "followers": null,
+  "bio": null
+ },
+ {
+  "id": "drey_tolosa",
+  "name": "Drey_Tolosa",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c42b1648-446f-4c3a-a452-16735cd9cfad-profile_image-300x300.png",
+  "twitch": "drey_tolosa",
+  "genre": null,
+  "followers": null,
+  "bio": "FR / EN -- STELLAR TRANSMISSIONS TEAM -- Dark and punchy hardtechno, techno and electro lover. Vocals for electro and techno tracks. "
+ },
+ {
+  "id": "elevenermusic",
+  "name": "ElevenerMusic",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/28ce481f-9336-4ab3-9558-96a29f0b5515-profile_image-300x300.png",
+  "twitch": "elevenermusic",
+  "genre": null,
+  "followers": null,
+  "bio": "Music / Travel / Fashion / Design from East Oakland California"
+ },
+ {
+  "id": "elynaen",
+  "name": "Elynaen",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/0487b22b-f0a5-4924-80ca-4e9fcaa58ace-profile_image-300x300.png",
+  "twitch": "elynaen",
+  "genre": null,
+  "followers": null,
+  "bio": "Co-founder & conductor for the cqAfterHours \"Quarantrain\". I now continue to help and support the wonderful people we met along the way. They inspired me to give DJing and streaming a try and its not something I ever imagined doing -dare to be brave! Welcome to my club. Let's dance together! "
+ },
+ {
+  "id": "ezkillhardcore",
+  "name": "EzKillHardcore",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/2743e110-622d-40c0-a06e-e0d3bc66926f-profile_image-300x300.png",
+  "twitch": "ezkillhardcore",
+  "genre": null,
+  "followers": null,
+  "bio": "UK Hardcore producer/dj signed to 24/7 hardcore"
+ },
+ {
+  "id": "fucsiaworld",
+  "name": "fucsiaworld",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/aa748b17-8c7f-41a0-a74a-50e1bd7df69c-profile_image-300x300.png",
+  "twitch": "fucsiaworld",
+  "genre": null,
+  "followers": null,
+  "bio": "My name is Fucsia and I think I've always loved both electronic music and a great party. I like combining groovy sounds and stabby bass lines. Finding that song that makes you connect and have an unexpected shared moment. "
+ },
+ {
+  "id": "fuddins_",
+  "name": "fuddins_",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/93cce9d3-72fe-48fc-947d-40a3d265b0a1-profile_image-300x300.png",
+  "twitch": "fuddins_",
+  "genre": null,
+  "followers": null,
+  "bio": "🌾Welcome to the spud-powered rave! 🎧 DJ Tattie – Straight outta the fields in Central Scotland 💥 Droppin' beats harder than your granny’s haggis! 💥🎶 From Hardstyle to Hardcore, Techno to Trance, and even the classics of the 80s "
+ },
+ {
+  "id": "glog78",
+  "name": "Glog78",
+  "avatar": "https://static-cdn.jtvnw.net/user-default-pictures-uv/75305d54-c7cc-40d1-bb9c-91fbe85943c7-profile_image-300x300.png",
+  "twitch": "glog78",
+  "genre": null,
+  "followers": null,
+  "bio": " . ."
+ },
+ {
+  "id": "jacinta_wolf_raven1",
+  "name": "jacinta_wolf_raven1",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/5ec083bc-5e10-4826-8938-5e7e199d8070-profile_image-300x300.png",
+  "twitch": "jacinta_wolf_raven1",
+  "genre": null,
+  "followers": null,
+  "bio": "event manager for TDJs (Twitch Djs )-owner of official twitch team Connextions  - Melbourne  based ,trance, hard trance, techno , melodic progressive house, eurodance, electrohouse, Twitch Teams - Stellar Transmissions, TDJs (TwitchDJs), Eye Team, Vibes for the Tribes,  Vibe Haus, Aura Team "
+ },
+ {
+  "id": "jillobird",
+  "name": "JilloBird",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/6417ad74-40d8-459a-a060-435f8b0d8d2f-profile_image-300x300.png",
+  "twitch": "jillobird",
+  "genre": null,
+  "followers": null,
+  "bio": "Just a girl that likes a lot of music and likes to take people on a journey every time I play.  I got my first controller Memorial weekend in 21 and haven't turned back since.  While trance brought me in I have fallen in love with all types of house and love to experiment with the blend of all genre"
+ },
+ {
+  "id": "jiltedhybrid",
+  "name": "JiltedHybrid",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/87984e8e-4663-40c8-86d1-f5f0bb37ef45-profile_image-300x300.png",
+  "twitch": "jiltedhybrid",
+  "genre": null,
+  "followers": null,
+  "bio": "Multi Genre Dj / Producer. Professional Gamer / Collector."
+ },
+ {
+  "id": "l_natass_l",
+  "name": "l_NatasS_l",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/948c8d3c-042c-4c5f-8d68-4b7a8b3dc16c-profile_image-300x300.png",
+  "twitch": "l_natass_l",
+  "genre": null,
+  "followers": null,
+  "bio": "Australian based, Love a bit of PC gaming and DJing for fun so thought I would try out streaming. Mainly dj Techno/Electro anything with a nasty beat. Give me a follow if you like the tunes."
+ },
+ {
+  "id": "l3ftfield",
+  "name": "L3FTFIELD",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/724c4ce5-f8fb-46f7-be67-5e1bf35d75e5-profile_image-300x300.png",
+  "twitch": "l3ftfield",
+  "genre": null,
+  "followers": null,
+  "bio": "I'm Chris and I DJ as Alex Viper while running the collective L3FTFIELD. We're committed to experimentation and telling a story through our events/sets and I hope you enjoy the stream!"
+ },
+ {
+  "id": "lavelleofficial",
+  "name": "LavelleOfficial",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/8cd2e217-cc58-4394-adf0-176467573b25-profile_image-300x300.png",
+  "twitch": "lavelleofficial",
+  "genre": null,
+  "followers": null,
+  "bio": "A passionate DJ of over 30 years, based in Colorado, blending Progressive House, Melodic House and Organic House into immersive, journey-driven sets. Creating deep emotional connection and a shared, joyful dancefloor. Twitch Partner, streaming consistently for over 5 years, healing with you!"
+ },
+ {
+  "id": "liaisonmusic",
+  "name": "LiaisonMusic",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c36bc44d-60a1-4674-a216-ff7d5cde01e5-profile_image-300x300.jpeg",
+  "twitch": "liaisonmusic",
+  "genre": null,
+  "followers": null,
+  "bio": "Leigh (He) aka LiaisonMusic-DJ/Producer from Melbourne, Australia  Teams: StellarTransmissions, Vibez.Live Radio (Team Vibez), TwitchDJ's.  All gear is packed down from Studio streams (CDJ's/Vinyl/Digital etc) since Covid, now i mix & get creative with Traktor Studio. I'm oldskool Trance era though."
+ },
+ {
+  "id": "lincolnhaukdj",
+  "name": "LincolnHaukDJ",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b83d5d8c-f47c-48e0-a7a4-219c65b485c7-profile_image-300x300.png",
+  "twitch": "lincolnhaukdj",
+  "genre": null,
+  "followers": null,
+  "bio": "Atlanta House Music DJ and Promoter. 4/4 aficionado and purveyor of funky beats. Lincoln has been moving dancefloors for many years, tap into these vibes and let yourself be taken on a journey!  Promo mixes on SoundCloud.  Thank you for dancing!"
+ },
+ {
+  "id": "liquid_bongo",
+  "name": "Liquid_Bongo",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/ca54ab22-e87e-40f8-9eb1-d54b581b48d9-profile_image-300x300.png",
+  "twitch": "liquid_bongo",
+  "genre": null,
+  "followers": null,
+  "bio": "Liquid Bongo is a Swedish born Twitch Partner DJ based in Brisbane, Australia. His early influences are Pet Shop Boys, New Order, and Depeche Mode.   He is a huge fan of everything Anjuna, Progressive, Melodic Techno and Trance.  He has been DJing for over 20 years."
+ },
+ {
+  "id": "mad_rabbits",
+  "name": "Mad_Rabbits",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/3b4beb36-b469-4fec-a1aa-dca2f109d332-profile_image-300x300.png",
+  "twitch": "mad_rabbits",
+  "genre": null,
+  "followers": null,
+  "bio": "DJ Rabbit & Dizzy Bunny are a duo from Chicago. We specialize in House & Tech House. Our main night is Saturday. Come join the fun!!"
+ },
+ {
+  "id": "mark_loves_coffee_",
+  "name": "Mark_Loves_Coffee_",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/cf3cbcce-eb73-49b0-ab97-ee86df3810ab-profile_image-300x300.png",
+  "twitch": "mark_loves_coffee_",
+  "genre": null,
+  "followers": null,
+  "bio": "DJ -  A Proud Member of Team \"Stellar Transmissions\" https://www.twitch.tv/team/stellartransmissionscrew  - - - - - multi-genre DJ playing many different styles of music - house/ techno / dance / trance / DnB / almost anything marklovescoffeed@gmail.com  - if you need to contact me "
+ },
+ {
+  "id": "markinsutton",
+  "name": "Markinsutton",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b0c72f64-2452-4e00-a106-d1d122a6da7d-profile_image-300x300.png",
+  "twitch": "markinsutton",
+  "genre": null,
+  "followers": null,
+  "bio": "Part-time inventor, Full-time Engineer. Adapts toys live on stream to use bigger switches, allowing children with additional needs to learn cause and effect, adding fun and ability to play with toys otherwise they would not have access to. Streamer.bot ambassador"
+ },
+ {
+  "id": "mixlmusic",
+  "name": "MIXLMusic",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e5300a7c-5b64-4cd5-a48b-19bf2d3ad0ac-profile_image-300x300.png",
+  "twitch": "mixlmusic",
+  "genre": null,
+  "followers": null,
+  "bio": "I'm a mashup artist and DJ who loves high energy trance and dancing just as hard as everyone in the crowd. if I'm playing games, it's usually Rocket League but sometimes I'll mix it up :D"
+ },
+ {
+  "id": "music4thamasses",
+  "name": "Music4ThaMasses",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/48a910b6-ef49-4d54-a278-d86022893d15-profile_image-300x300.jpeg",
+  "twitch": "music4thamasses",
+  "genre": null,
+  "followers": null,
+  "bio": "I'm a lover of all music, especially Trance and Progressive House. Join me for some good tunes and engaging chat!"
+ },
+ {
+  "id": "mystixa",
+  "name": "Mystixa",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/f90a4ec7-73e5-42d0-bb89-43d132823ae9-profile_image-300x300.png",
+  "twitch": "mystixa",
+  "genre": null,
+  "followers": null,
+  "bio": "DJing Energetic Trance, House & EDM. Came to twitch for games stayed for the music. Co-founder of the 'cq After Hours' group & the legendary 3 month Quarantrain raids. Now I play so we can dance and share in all the underground electronic music we can find."
+ },
+ {
+  "id": "nickarkell",
+  "name": "NickArkell",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/24b043d9-1e60-4c7a-bdba-769f59104156-profile_image-300x300.png",
+  "twitch": "nickarkell",
+  "genre": null,
+  "followers": null,
+  "bio": "DJ since 2001 playing classic trance vinyl with digital for new music. My weekly show (est. 2020) is Trance Tuesday but I've worked with various genres so you may hear other stuff in random sets! Also delivering your traffic news on radio across the UK 🛣️😁"
+ },
+ {
+  "id": "omega11xx",
+  "name": "Omega11xx",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c530dcc2-a46d-480a-a569-63280ca01c26-profile_image-300x300.png",
+  "twitch": "omega11xx",
+  "genre": null,
+  "followers": null,
+  "bio": "California native and raver since 2002, spinning Hardcore/Freeform, Hard Dance, and Psy-Trance. Committed to spreading real love and unity in the community. Co-founder of the OMFG Weekly Raid Train, leader in the Thizzerapy Wednesday Raid Train, and always losing the game—because we all just did."
+ },
+ {
+  "id": "onlythedetails",
+  "name": "onlythedetails",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/83e18678-2b98-4e3f-b053-33b3f202600a-profile_image-300x300.png",
+  "twitch": "onlythedetails",
+  "genre": null,
+  "followers": null,
+  "bio": "Shared the stage with: macklemore - portugal the man - yellowclaw - goldroom - apashe - mija - moon boots - drezo - tourist - pomo - nightmares on wax - treasure fingers - crooked colours - kristian nairn - jayda g - codes - arnold & lane - ocean roulette - made of oak - l-vis 1990 AND MORE! :) "
+ },
+ {
+  "id": "orgazmotron86",
+  "name": "Orgazmotron86",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/19926248-abcf-4f4f-ae1e-70e4f40f9d60-profile_image-300x300.png",
+  "twitch": "orgazmotron86",
+  "genre": null,
+  "followers": null,
+  "bio": "DJ Sancho Play: Tech House; Tribal House; Disco House; Funky House; DnB; Reggae; Techno"
+ },
+ {
+  "id": "poddersdj",
+  "name": "PoddersDJ",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/586bd7d2-03ec-4363-a462-e58c60cba222-profile_image-300x300.png",
+  "twitch": "poddersdj",
+  "genre": null,
+  "followers": null,
+  "bio": "Multi genre DJ from the North West UK, been DJing since the late 90's and have been lucky enough to DJ at some of the biggest festivals in the UK, "
+ },
+ {
+  "id": "puppobandit",
+  "name": "PuppoBandit",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/c74b8b8a-b8ea-406d-ab94-f01d83151eaf-profile_image-300x300.png",
+  "twitch": "puppobandit",
+  "genre": null,
+  "followers": null,
+  "bio": "Your friendly neighbourhood Puppo, Furry DJ/Vtuber. I bring the cosy vibes to gaming and music."
+ },
+ {
+  "id": "ravinrach247",
+  "name": "ravinrach247",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/b4590ff0-76e0-49d8-ad2f-9f19e49b76da-profile_image-300x300.png",
+  "twitch": "ravinrach247",
+  "genre": null,
+  "followers": null,
+  "bio": "YOU BRING THE DRINKS, I'LL BRING THE TUNES!!  I am a Trance and dance DJ, I love engaging with the people watching, all round entertainer.  "
+ },
+ {
+  "id": "richgreen",
+  "name": "RichGreen",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/11e4531d-4ac3-489c-bd5a-11c5aa7ec2fe-profile_image-300x300.png",
+  "twitch": "richgreen",
+  "genre": null,
+  "followers": null,
+  "bio": "Yerrrrrr! Come hangout and shake your booty with Rich Green on his Airship as he takes you on a sonic adventure through the music multiverse! Twitter/Instagram: @TheRichGreen, DJ/Producer, Brooklyn, NY  House, Dance, Bass, EDM"
+ },
+ {
+  "id": "rpm_dj",
+  "name": "RPM_DJ",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/90345729-9538-4b16-a48b-0e757b164783-profile_image-300x300.png",
+  "twitch": "rpm_dj",
+  "genre": null,
+  "followers": null,
+  "bio": "Next Stream: 2026.12.08 -５ᕈᗰ ᑕꚂᎢ ⭐️⭐️ ᑎᗴᗯ ᗯᗩᐯᗴ, ꚂＹᑎᎢᕼᕈ𐐄ᕈ, ᕈ𐐄ᕈᏒ𐐄ᑕK ᎢᑌᗴꚂᗪᗩＹ⭐️⭐️ @DJPeteHaynesTheMasterMix @ 𐓒 ᕈᗰ ᑕꚂᎢ"
+ },
+ {
+  "id": "shaneboehm",
+  "name": "ShaneBoehm",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/ba71eb20-49f9-40ae-9ff0-b55949d4de11-profile_image-300x300.png",
+  "twitch": "shaneboehm",
+  "genre": null,
+  "followers": null,
+  "bio": "Organically Uplifting Vibes"
+ },
+ {
+  "id": "sprinxxx_",
+  "name": "sprinxxx_",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/e0b5cbf0-14b5-408d-8324-43d71f9cb0f9-profile_image-300x300.png",
+  "twitch": "sprinxxx_",
+  "genre": null,
+  "followers": null,
+  "bio": "I'm just a colorful rainbow girl from Phoenix, AZ. Faster bpm's is where I find myself the most happy! "
+ },
+ {
+  "id": "streetflicker",
+  "name": "streetflicker",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/d3c170f4-1868-4d2c-82ff-6774a622735a-profile_image-300x300.jpeg",
+  "twitch": "streetflicker",
+  "genre": null,
+  "followers": null,
+  "bio": "Hey there! The name is Andrew, I'm a DNB artist from Sydney Australia!"
+ },
+ {
+  "id": "tahlia88",
+  "name": "tahlia88",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/136510b4-4495-4f1d-8221-f8b4b4f68d78-profile_image-300x300.jpeg",
+  "twitch": "tahlia88",
+  "genre": null,
+  "followers": null,
+  "bio": "Im 38.. I lived a chunky life.. all the stuff, shitty bits and the delicious. hmm what else 🤔 I love deeply!I Lovvveee music!"
+ },
+ {
+  "id": "teknokat222",
+  "name": "teknokat222",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/382f56a6-ef8b-48d9-a38e-16b2314aa8c6-profile_image-300x300.png",
+  "twitch": "teknokat222",
+  "genre": null,
+  "followers": null,
+  "bio": "🪩 Fulltime DJ + Streamer | Founder: House Is A Feeling (HiAF) 💖 | 2p PST TUE + WED + SUN |📍 Live from The Shed™️  outside San Francisco, CA | bookings/HiAF inquiries kat@teknokat222.com"
+ },
+ {
+  "id": "thedjbigd",
+  "name": "TheDJBigD",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/3dfbee94-28c5-4b07-9025-a86fb2f3e5bd-profile_image-300x300.png",
+  "twitch": "thedjbigd",
+  "genre": null,
+  "followers": null,
+  "bio": "I'm Darren a 53 year old Vinyl and digital House & Progressive House DJ from Essex England, From online stations, streaming platforms and a pirate FM radio spanning 18 years to my home on Twitch. Connecting people through music.  Email info@thedjbigd.uk "
+ },
+ {
+  "id": "trancejesus",
+  "name": "trancejesus",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/6bb249b4-363b-49be-9de8-0b6f6d289ad0-profile_image-300x300.png",
+  "twitch": "trancejesus",
+  "genre": null,
+  "followers": null,
+  "bio": "His seeming likeness of Jesus Christ has brought love and admonition from around the Globe . From Groove Cruise, his home in Minneapolis, and to the biggest Trance event in North America - Insomniac's Dreamstate - he brings joy and excitement for the genre. #JesusRaves"
+ },
+ {
+  "id": "tranceymonster",
+  "name": "Tranceymonster",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/3188af61-07b4-499f-8de4-6d1f3f264325-profile_image-300x300.png",
+  "twitch": "tranceymonster",
+  "genre": null,
+  "followers": null,
+  "bio": "FINALLY LIVING OUT MY CHILDHOOD DREAM OF BEING A DJ. IM 67 AND FINALLY TOOK THE PLUNGE INTO THE WORLD OF BEING A DJ. BOUGHT PIONEER CONTROLLER, SPEAKERS & HEADPHONES. USING REKORDBOX SOFTWARE. I PLAY MOSTLY CLASSIC TRANCE & SOME MELODIC PROGRESSIVE HOUSE/TECHNO. COME JOIN ME FOR A BANGIN GOOD TIME!"
+ },
+ {
+  "id": "unrealdjofficial",
+  "name": "UnrealDjOfficial",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/4d677a77-77a8-4fe2-8563-926310af2707-profile_image-300x300.png",
+  "twitch": "unrealdjofficial",
+  "genre": null,
+  "followers": null,
+  "bio": "UnrealDJ.nl | Crazy for music| Styles including Electro, House, HandsUP, Hardstyle, Hardcore and a lot more, we dont have a specific genre. we play what we like!"
+ },
+ {
+  "id": "viciouscode",
+  "name": "ViciousCode",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/4cb08856-4f84-49df-bc09-5a9746183627-profile_image-300x300.png",
+  "twitch": "viciouscode",
+  "genre": null,
+  "followers": null,
+  "bio": "Just another DJ who likes to dabble in making mashups, a fan of trance, progressive house, and melodic techno. Play video games here and there when I feel like it"
+ },
+ {
+  "id": "wildflashover",
+  "name": "wildflashover",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/940f1456-e0d9-482d-aa65-f6d0357d90d3-profile_image-300x300.png",
+  "twitch": "wildflashover",
+  "genre": null,
+  "followers": null,
+  "bio": "Johanna or Jojo. 21, an amateur gamer / landscape-astro photographer and electronic music nerd hailed in Hanoi, Vietnam. i mainly stay online to enjoy music sets. started streaming games here from april 2021 but won't do it often. have fun"
+ },
+ {
+  "id": "woolies",
+  "name": "Woolies",
+  "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/056b48da-015f-4b93-8d0a-72821e23f94a-profile_image-300x300.png",
+  "twitch": "woolies",
+  "genre": null,
+  "followers": null,
+  "bio": "An old fella who enjoys playing and streaming video games with a focus on flight simulation both GA / Classic airliners. Just happy to play and hang out with you good folks in chat."
+ }
 ]
