@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log*
+.git
+.github
+.gitignore
+data/*.tmp
+*.md
+.DS_Store

@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .mark {
   width: 24px; height: 24px; border-radius: 6px;
-  background: linear-gradient(150deg, #c084fc, #7c3aed);
+  background: var(--accent);
   display: grid; place-items: center; flex: 0 0 auto;
 }
 
@@ -90,7 +90,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .nav a .ico { width: 17px; height: 17px; color: var(--muted); }
 
-.nav a:hover { background: var(--panel-2); }
+@media (hover: hover) {
+  .nav a:hover { background: var(--panel-2); }
+}
 
 .nav a.on { background: var(--panel-2); }
 
@@ -101,7 +103,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .sec-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px 6px;
-  font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+  font-size: 12px;
   color: var(--muted); font-weight: 700;
   background: var(--panel);
 }
@@ -122,7 +124,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 100%; text-align: left;
 }
 
-.chan:hover { background: var(--panel-2); }
+@media (hover: hover) {
+  .chan:hover { background: var(--panel-2); }
+}
 
 .avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: var(--panel-3); flex: 0 0 auto; }
 
@@ -145,11 +149,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .listeners { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); flex: 0 0 auto; }
 
-.listeners .d { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
 
 .chan.offline { opacity: .72; }
 
-.chan.offline:hover { opacity: 1; }
+@media (hover: hover) {
+  .chan.offline:hover { opacity: 1; }
+}
 
 .chan.sel { background: var(--panel-3); opacity: 1; }
 
@@ -222,7 +227,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ctl span { font-size: 9.5px; font-weight: 700; letter-spacing: .02em; }
 
-.ctl:hover:not(:disabled) { background: var(--panel-2); color: var(--ink); }
+@media (hover: hover) {
+  .ctl:hover:not(:disabled) { background: var(--panel-2); color: var(--ink); }
+}
 
 .ctl:disabled { opacity: .35; cursor: not-allowed; }
 
@@ -275,7 +282,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 600; font-size: 12.5px; white-space: nowrap;
 }
 
-.btn:hover { background: var(--panel-3); }
+@media (hover: hover) {
+  .btn:hover { background: var(--panel-3); }
+}
 
 .btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
 
@@ -314,7 +323,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .links a { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--ink); }
 
-.links a:hover { background: var(--panel-2); }
+@media (hover: hover) {
+  .links a:hover { background: var(--panel-2); }
+}
 
 /* ---------------- chat ---------------- */
 
@@ -324,6 +335,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chat-head .state { margin-left: auto; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; font-weight: 400; }
 
+/* unslop-anything-ignore status-dot — green means the room is live, grey means idle */
 .chat-head .d { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
 
 .chat-head .d.on { background: #22c55e; }
@@ -378,7 +390,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 8px; border-radius: 6px; border: 1px solid transparent;
 }
 
-.set:hover { background: var(--panel-2); border-color: var(--line); }
+@media (hover: hover) {
+  .set:hover { background: var(--panel-2); border-color: var(--line); }
+}
 
 .set.playing { background: var(--panel-2); border-color: var(--line); }
 

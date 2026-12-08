@@ -132,9 +132,7 @@
     if (isLive) {
       const listeners = document.createElement("span");
       listeners.className = "listeners";
-      const dot = document.createElement("span");
-      dot.className = "d";
-      listeners.append(dot, document.createTextNode(String(dj.viewers ?? "")));
+      listeners.textContent = Number.isFinite(dj.viewers) ? String(dj.viewers) : "";
       btn.append(listeners);
     }
 
