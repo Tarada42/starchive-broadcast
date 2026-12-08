@@ -340,7 +340,16 @@
 
     renderChat(selected);
     renderAbout(selected);
+    renderHome(selected, isLive);
     setTitle(selected.name);
+  }
+
+  function renderHome(dj, isLive) {
+    const el = document.getElementById('panel-home-text');
+    if (!el) return;
+    el.textContent = isLive
+      ? `${dj.name} is on air now. Tracklists and show notes appear here when the DJ posts them.`
+      : `${dj.name} is offline. Past sets live under Videos; the chat below stays open.`;
   }
 
   function renderAbout(dj) {
