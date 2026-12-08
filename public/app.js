@@ -7,6 +7,8 @@
     filter: "",
     detail: null,
     playing: false,
+    mode: "live",
+    currentSet: null,
     loadingRoster: true,
     rosterError: null,
   };
@@ -49,6 +51,7 @@
     aboutFacts: $("about-facts"),
     aboutLinks: $("about-links"),
     videosLink: $("videos-link"),
+    archiveList: $("archive-list"),
     chatTitle: $("chat-title"),
     chatState: $("chat-state"),
     chatFrame: $("chat-frame"),
@@ -291,6 +294,8 @@
     if (live) renderLiveStage(dj, detail);
     else renderOfflineStage(dj);
 
+    loadArchive(dj);
+
     renderChat(dj, live);
   }
 
@@ -313,6 +318,104 @@
     els.chatFallback.hidden = true;
     els.chatState.textContent = live ? "open" : "idle";
     els.chatState.previousElementSibling.classList.toggle("on", live);
+  }
+
+  /* ---------------- archive ---------------- */
+
+  const archiveCache = new Map();
+
+  function renderArchive(sets) {
+    els.archiveList.innerHTML = "";
+    if (!sets.length) {
+      const li = document.createElement("li");
+      li.className = "muted";
+      li.textContent = "No recorded sets for this DJ yet.";
+      els.archiveList.append(li);
+      return;
+    }
+    for (const set of sets) {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "set";
+      if (state.currentSet && state.currentSet.id === set.id) btn.classList.add("playing");
+
+      const icon = document.createElement("span");
+      icon.className = "set-icon";
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>';
+
+      const body = document.createElement("span");
+      body.className = "set-body";
+      const title = document.createElement("span");
+      title.className = "set-title";
+      title.textContent = set.title || set.date || "Recording";
+      const meta = document.createElement("span");
+      meta.className = "set-meta";
+      meta.textContent = [set.date, set.size].filter(Boolean).join(" · ");
+      body.append(title, meta);
+
+      btn.append(icon, body);
+      btn.addEventListener("click", () => playSet(set));
+      li.append(btn);
+      els.archiveList.append(li);
+    }
+  }
+
+  async function loadArchive(dj) {
+    els.archiveList.innerHTML = "";
+    const loading = document.createElement("li");
+    loading.className = "muted";
+    loading.textContent = "Loading sets…";
+    els.archiveList.append(loading);
+
+    if (archiveCache.has(dj.id)) {
+      renderArchive(archiveCache.get(dj.id));
+      return;
+    }
+    try {
+      const res = await fetch(`/api/archive/${encodeURIComponent(dj.id)}`);
+      if (!res.ok) throw new Error(`archive ${res.status}`);
+      const sets = await res.json();
+      archiveCache.set(dj.id, sets);
+      if (state.selectedId === dj.id) renderArchive(sets);
+    } catch (err) {
+      if (state.selectedId !== dj.id) return;
+      els.archiveList.innerHTML = "";
+      const li = document.createElement("li");
+      li.className = "muted";
+      li.textContent = "The archive could not be loaded right now.";
+      els.archiveList.append(li);
+    }
+  }
+
+  function playSet(set) {
+    if (!set?.url) return;
+    state.mode = "archive";
+    state.currentSet = set;
+    els.flagLive.hidden = true;
+    els.flagGenre.textContent = "REPLAY";
+    els.flagGenre.hidden = false;
+    els.flagViewers.hidden = true;
+    els.progress.classList.remove("is-live");
+    els.title.textContent = set.title || "Recording";
+    showPlayerMessage("");
+    if (startTimer) clearTimeout(startTimer);
+    startTimer = setTimeout(() => {
+      if (!state.playing) markFailed("The recording did not start. Press retry.");
+    }, 6000);
+    audio.src = set.url;
+    audio.play().then(markPlaying).catch(() => markFailed("Could not play this recording."));
+    [...els.archiveList.querySelectorAll(".set")].forEach((el) => el.classList.remove("playing"));
+    const buttons = [...els.archiveList.querySelectorAll(".set")];
+    const index = (state.detailSets || []).findIndex((s) => s.id === set.id);
+    if (index >= 0 && buttons[index]) buttons[index].classList.add("playing");
+    renderArchiveButtons();
+  }
+
+  function renderArchiveButtons() {
+    const sets = archiveCache.get(state.selectedId) || [];
+    const buttons = [...els.archiveList.querySelectorAll(".set")];
+    buttons.forEach((btn, i) => btn.classList.toggle("playing", Boolean(state.currentSet) && sets[i]?.id === state.currentSet.id));
   }
 
   /* ---------------- audio ---------------- */
@@ -396,7 +499,14 @@
   audio.addEventListener("playing", markPlaying);
 
   audio.addEventListener("timeupdate", () => {
-    els.elapsed.textContent = fmtTime(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+      els.progressFill.style.width = `${pct}%`;
+      els.progress.setAttribute("aria-valuenow", String(Math.round(pct)));
+      els.elapsed.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
+    } else {
+      els.elapsed.textContent = fmtTime(audio.currentTime);
+    }
   });
 
   audio.addEventListener("error", () => {
@@ -411,6 +521,13 @@
     if (audio.ended) return;
   });
 
+  els.progress.addEventListener("click", (ev) => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const rect = els.progress.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+  });
+
   els.volume.addEventListener("input", () => {
     audio.volume = Number(els.volume.value);
   });
@@ -422,6 +539,8 @@
     if (!dj) return;
     state.selectedId = id;
     state.detail = null;
+    state.mode = "live";
+    state.currentSet = null;
     stopAudio();
     renderRail();
     history.replaceState(null, "", `/${id}`);

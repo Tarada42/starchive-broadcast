@@ -87,8 +87,9 @@ app.use((req, res, next) => {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "img-src 'self' https://starchive.streambox.space https://static-cdn.jtvnw.net",
+      "img-src 'self' https://starchive.streambox.space https://static-cdn.jtvnw.net https://burner71.streambox.space",
       "frame-src https://www.twitch.tv",
+      "media-src 'self' https://starchive.streambox.space https://burner71.streambox.space",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -207,6 +208,54 @@ app.get("/api/dj/:dj", async (req, res) => {
     clearTimeout(timeout);
     if (hit) return res.json({ ...hit.data, stale: true });
     res.status(502).json({ error: "profile unavailable" });
+  }
+});
+
+// Per-DJ archive listing (recorded sets), proxied and cached.
+const TRACKS_URL = process.env.TRACKS_URL || "https://webapp.streambox.space/api/tracks";
+const ARCHIVE_TTL_MS = 10 * 60_000;
+const archiveCache = new Map();
+
+app.get("/api/archive/:dj", async (req, res) => {
+  const id = sanitizeDj(req.params.dj);
+  if (!id || !rosterIds.has(id)) {
+    return res.status(404).json({ error: "unknown dj" });
+  }
+
+  const now = Date.now();
+  const hit = archiveCache.get(id);
+  if (hit && now - hit.at < ARCHIVE_TTL_MS) {
+    return res.json(hit.data);
+  }
+
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), 6_000);
+  try {
+    const upstreamRes = await fetch(`${TRACKS_URL}?artist=${encodeURIComponent(id)}`, {
+      signal: ctrl.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timeout);
+    if (!upstreamRes.ok) throw new Error(`upstream ${upstreamRes.status}`);
+
+    const body = await upstreamRes.json();
+    const sets = (Array.isArray(body) ? body : [])
+      .map((item) => ({
+        id: typeof item.id === "string" ? item.id : null,
+        title: typeof item.title === "string" ? item.title : null,
+        url: typeof item.url === "string" ? item.url : null,
+        date: typeof item.date === "string" ? item.date : null,
+        size: typeof item.size === "string" ? item.size : null,
+        thumbnail: typeof item.thumbnailUrl === "string" ? item.thumbnailUrl : null,
+      }))
+      .filter((item) => item.url && item.url.startsWith("https://"));
+
+    archiveCache.set(id, { at: now, data: sets });
+    res.json(sets);
+  } catch (err) {
+    clearTimeout(timeout);
+    if (hit) return res.json(hit.data);
+    res.status(502).json({ error: "archive unavailable" });
   }
 });
 

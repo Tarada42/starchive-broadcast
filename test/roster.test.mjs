@@ -12,6 +12,13 @@ const upstreamRequests = new Set();
 const upstream = await new Promise((resolve) => {
   const s = http.createServer((req, res) => {
     upstreamRequests.add(req.url);
+    if (req.url.startsWith("/api/tracks")) {
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify([
+        { id: "a__b.mp4", title: "Jun 13, 2026 — 22:31", url: "https://starchive.example/b.mp4", date: "13-Jun-2026 22:31", size: "1.2 MiB", thumbnailUrl: "https://starchive.example/t.jpg" },
+      ]));
+      return;
+    }
     if (req.url.startsWith("/api/dj-profile")) {
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify({
@@ -46,6 +53,7 @@ const upstreamPort = upstream.address().port;
 process.env.LIVE_STATE_URL = `http://127.0.0.1:${upstreamPort}/api/live`;
 process.env.STREAM_UPSTREAM_URL = `http://127.0.0.1:${upstreamPort}`;
 process.env.PROFILE_URL = `http://127.0.0.1:${upstreamPort}/api/dj-profile`;
+process.env.TRACKS_URL = `http://127.0.0.1:${upstreamPort}/api/tracks`;
 
 const { app } = await import("../server.mjs");
 
@@ -111,6 +119,21 @@ describe("STArchive Broadcast server", () => {
     assert.strictEqual(body.socials.twitch, "https://www.twitch.tv/viciouscode");
     assert.strictEqual(body.live.isLive, true);
     assert.strictEqual(body.live.viewers, 48);
+  });
+
+  it("returns a normalised archive listing for a known DJ", async () => {
+    const res = await fetch(`${baseUrl}/api/archive/viciouscode`);
+    assert.strictEqual(res.status, 200);
+    const body = await res.json();
+    assert.ok(Array.isArray(body));
+    assert.strictEqual(body.length, 1);
+    assert.strictEqual(body[0].url, "https://starchive.example/b.mp4");
+    assert.strictEqual(body[0].size, "1.2 MiB");
+  });
+
+  it("returns 404 for an archive request for an unknown DJ", async () => {
+    const res = await fetch(`${baseUrl}/api/archive/not-a-real-dj`);
+    assert.strictEqual(res.status, 404);
   });
 
   it("returns 404 for a profile request for an unknown DJ", async () => {
