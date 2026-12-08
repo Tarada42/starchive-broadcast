@@ -237,7 +237,7 @@
       if (Number.isFinite(detail.live.viewers)) metaBits.push(`${detail.live.viewers} watching`);
       if (detail.live.startedAt) metaBits.push(`on air since ${relTime(detail.live.startedAt)}`);
     } else {
-      metaBits.push("offline");
+      metaBits.push(dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
     }
     if (detail?.createdAt) metaBits.push(`on Twitch since ${new Date(detail.createdAt).getFullYear()}`);
     els.meta.textContent = metaBits.join(" · ");
@@ -251,9 +251,13 @@
     } else {
       els.chanAvatar.hidden = true;
     }
-    if (detail?.avatar) {
-      els.art.src = detail.avatar;
+    const artUrl = detail?.avatar || dj.avatar;
+    if (artUrl) {
+      els.art.src = artUrl;
       els.art.hidden = false;
+    } else {
+      els.art.removeAttribute("src");
+      els.art.hidden = true;
     }
 
     const twitch = detail?.socials?.twitch || `https://www.twitch.tv/${dj.twitch || dj.id}`;
@@ -562,7 +566,16 @@
     history.replaceState(null, "", `/${id}`);
 
     els.title.textContent = dj.name || id;
-    els.meta.textContent = dj.live ? "live" : "offline";
+    els.meta.textContent = dj.live
+      ? "live"
+      : (dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
+    if (dj.avatar) {
+      els.art.src = dj.avatar;
+      els.art.hidden = false;
+    } else {
+      els.art.removeAttribute("src");
+      els.art.hidden = true;
+    }
     els.homeText.textContent = "Loading profile…";
     renderChat(dj, Boolean(dj.live));
     if (dj.live) {
@@ -586,7 +599,8 @@
       renderDetail(dj, detail);
     } catch (err) {
       renderDetail(dj, null);
-      els.meta.textContent = "profile unavailable";
+      els.meta.textContent = dj.live ? "live" : (dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
+      els.homeText.textContent = "Profile details are unavailable right now; the archive and chat still work.";
     }
   }
 
