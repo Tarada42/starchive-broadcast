@@ -7,142 +7,122 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="app" id="app">
-    <header class="top-bar" aria-hidden="false">
-      <a class="top-logo" href="/" aria-label="STArchive Broadcast home">
-        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" class="logo-mark">
-          <rect x="2" y="10" width="8" height="12" rx="1" fill="currentColor"/>
-          <rect x="12" y="6" width="8" height="20" rx="1" fill="currentColor"/>
-          <rect x="22" y="12" width="8" height="8" rx="1" fill="currentColor"/>
-        </svg>
-        <span class="logo-text">STArchive</span>
-      </a>
-      <div class="top-search">
-        <label for="top-search-input" class="sr-only">Search DJs</label>
-        <input id="top-search-input" type="search" class="search-input" placeholder="Find a DJ…" autocomplete="off">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="search-icon">
-          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <button class="rail-toggle" id="rail-toggle" aria-expanded="false" aria-controls="rail" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="menu-icon">
-          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span class="sr-only">Open DJ list</span>
-      </button>
-    </header>
+<div class="app">
 
-    <aside class="rail" id="rail" aria-label="DJ channels">
-      <div class="rail-header">
-        <a class="logo" href="/" aria-label="STArchive Broadcast home">
-          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" class="logo-mark">
-            <rect x="2" y="10" width="8" height="12" rx="1" fill="currentColor"/>
-            <rect x="12" y="6" width="8" height="20" rx="1" fill="currentColor"/>
-            <rect x="22" y="12" width="8" height="8" rx="1" fill="currentColor"/>
-          </svg>
-          <span class="logo-text">STArchive</span>
-        </a>
-        <div class="search">
-          <label for="rail-search-input" class="sr-only">Search DJs</label>
-          <input id="rail-search-input" type="search" class="search-input" placeholder="Find a DJ…" autocomplete="off">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="search-icon">
-            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </div>
-      <nav class="rail-nav" aria-label="Primary">
-        <a class="nav-item active" href="/">Discover</a>
-        <a class="nav-item" href="/">Following</a>
-        <a class="nav-item" href="/">Schedule</a>
-      </nav>
-      <section class="rail-section" aria-labelledby="live-heading">
-        <div class="section-heading">
-          <span class="live-dot" aria-hidden="true"></span>
-          <h2 id="live-heading">Live now</h2>
-        </div>
-        <ul class="dj-list" id="live-list" role="listbox" aria-label="Live DJs"></ul>
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#170a26" stroke-width="2.4" stroke-linecap="round"><path d="M4 15V9M8.5 18V6M13 16V8M17.5 19V5M21 14v-4"/></svg>
+      </span>
+      <b>STArchive</b>
+      <button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-body">DJ list</button>
+    </div>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="search" type="search" placeholder="Find a DJ…" aria-label="Find a DJ">
+    </label>
+
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>Home</a>
+      <a href="https://starchive.streambox.space/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Archive</a>
+    </nav>
+
+    <div class="rail-body" id="rail-body">
+      <section class="live-sec" aria-labelledby="live-head">
+        <div class="sec-head" id="live-head">Live now <span class="count" id="live-count">0</span></div>
+        <ul id="live-list"></ul>
       </section>
-      <section class="rail-section" aria-labelledby="offline-heading">
-        <div class="section-heading">
-          <h2 id="offline-heading">Offline</h2>
-        </div>
-        <ul class="dj-list" id="offline-list" role="listbox" aria-label="Offline DJs"></ul>
+      <section class="off-sec" aria-labelledby="off-head">
+        <div class="sec-head" id="off-head">Offline <span class="count" id="offline-count">0</span></div>
+        <div class="off-scroll" id="offline-list"></div>
       </section>
-    </aside>
+    </div>
 
-    <main class="stage" id="stage" aria-live="polite">
-      <div class="player-wrap">
-        <div class="player-frame" id="player-frame">
-          <div class="player-screen" id="player-screen">
-            <img class="player-avatar" id="player-avatar" src="" alt="" aria-hidden="true">
-            <div class="player-overlay" id="player-overlay"></div>
-            <button class="play-button" id="play-button" type="button" aria-label="Play stream" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="play-icon">
-                <polygon points="6,4 20,12 6,20" fill="currentColor"/>
-              </svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="pause-icon">
-                <rect x="5" y="4" width="5" height="16" rx="1" fill="currentColor"/>
-                <rect x="14" y="4" width="5" height="16" rx="1" fill="currentColor"/>
-              </svg>
-            </button>
-          </div>
-          <div class="player-status" id="player-status" aria-hidden="true">
-            <span class="status-badge" id="status-badge">LIVE</span>
-            <span class="status-viewers" id="status-viewers"></span>
-          </div>
+    <div class="me"><span class="me-label">STArchive</span></div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="player-wrap">
+      <div class="player" id="player">
+        <img id="player-art" alt="" hidden>
+        <div class="veil"></div>
+        <div class="flags">
+          <span class="flag-live" id="flag-live" hidden>LIVE</span>
+          <span class="flag" id="flag-genre" hidden></span>
+          <span class="flag flag-right" id="flag-viewers" hidden></span>
         </div>
+        <div class="player-msg" id="player-msg" hidden></div>
       </div>
 
-      <div class="stage-meta">
-        <div class="title-row">
-          <h1 class="dj-title" id="dj-title">Loading channels…</h1>
-          <span class="live-badge" id="live-badge" hidden>LIVE</span>
+      <div class="transport">
+        <button class="play" id="play" type="button" aria-label="Play stream" aria-pressed="false" disabled>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
+        </button>
+        <div class="progress" role="progressbar" aria-label="Time played" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+          <i id="progress-fill"></i>
         </div>
-        <div class="channel-row" id="channel-row">
-          <span class="dj-name" id="dj-name"></span>
-        </div>
-        <div class="category-row" id="category-row">
-          <span class="genre-tag" id="genre-tag"></span>
-          <span class="follower-count" id="follower-count"></span>
-        </div>
+        <span class="time" id="elapsed">0:00</span>
+        <span class="quality">128 kbps</span>
+        <label class="vol">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+        </label>
+        <button class="retry" id="retry" type="button" hidden>Retry</button>
       </div>
+    </div>
 
-      <div class="tabs" id="tabs">
-        <div class="tab-list" role="tablist" aria-label="Channel tabs">
-          <button class="tab" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0" type="button">Home</button>
-          <button class="tab" id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" type="button">About</button>
-          <button class="tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="panel-videos" tabindex="-1" type="button">Videos</button>
-        </div>
-        <div class="tab-panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
-          <p id="panel-home-text"></p>
-        </div>
-        <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-          <p>About this DJ. Genre, gear, and links will appear here when the channel owner fills out their profile.</p>
-        </div>
-        <div class="tab-panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
-          <p>No archived sets are listed yet.</p>
-        </div>
+    <div class="title-row">
+      <div>
+        <h1 id="dj-title">Loading channels…</h1>
+        <div class="meta" id="dj-meta"></div>
       </div>
-    </main>
+      <div class="actions">
+        <a class="btn" id="twitch-link" href="#" target="_blank" rel="noopener" hidden>Twitch ↗</a>
+        <a class="btn primary" id="archive-link" href="#" target="_blank" rel="noopener" hidden>Archive ↗</a>
+      </div>
+    </div>
 
-    <aside class="chat-column" id="chat-column" aria-label="Chat">
-      <div class="chat-header">
-        <span class="chat-title">Chat</span>
-        <span class="chat-channel" id="chat-channel"></span>
+    <div class="chan-row" id="chan-row">
+      <img id="chan-avatar" alt="" hidden>
+      <div class="who">
+        <b id="chan-handle"></b>
+        <span id="chan-bio"></span>
       </div>
-      <div class="chat-frame" id="chat-frame">
-        <div class="chat-placeholder" id="chat-placeholder">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="chat-icon">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <p>Select a live DJ to open chat.</p>
-        </div>
-      </div>
-    </aside>
-  </div>
+    </div>
 
-  <script src="/app.js"></script>
+    <div class="tabs" role="tablist" aria-label="Channel sections">
+      <button role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home" class="on" type="button">Home</button>
+      <button role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" tabindex="-1" type="button">About</button>
+      <button role="tab" id="tab-videos" aria-selected="false" aria-controls="panel-videos" tabindex="-1" type="button">Archive</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+      <p id="panel-home-text">Pick a DJ from the list.</p>
+    </section>
+    <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+      <p id="about-bio"></p>
+      <dl class="facts" id="about-facts"></dl>
+      <ul class="links" id="about-links"></ul>
+    </section>
+    <section class="panel" role="tabpanel" id="panel-videos" aria-labelledby="tab-videos" hidden>
+      <p>Every recorded set lives in the STArchive listing.</p>
+      <a class="btn" id="videos-link" href="#" target="_blank" rel="noopener">Open the archive ↗</a>
+    </section>
+  </main>
+
+  <aside class="chat" aria-label="DJ chat">
+    <div class="chat-head">
+      <b id="chat-title">Chat</b>
+      <span class="state"><span class="d"></span><span id="chat-state">idle</span></span>
+    </div>
+    <div class="chat-frame">
+      <iframe id="chat-frame" title="DJ chat" hidden></iframe>
+      <div class="chat-fallback" id="chat-fallback">Select a DJ to open their Twitch chat.</div>
+    </div>
+  </aside>
+</div>
+<script src="/app.js"></script>
 </body>
 </html>

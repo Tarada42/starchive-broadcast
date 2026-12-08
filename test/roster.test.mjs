@@ -12,6 +12,17 @@ const upstreamRequests = new Set();
 const upstream = await new Promise((resolve) => {
   const s = http.createServer((req, res) => {
     upstreamRequests.add(req.url);
+    if (req.url.startsWith("/api/dj-profile")) {
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify({
+        dj: "viciouscode",
+        bio: "Test bio",
+        socials: { twitch: "https://www.twitch.tv/viciouscode" },
+        profile: { displayName: "ViciousCode", avatar: "https://example.test/a.png", createdAt: "2013-11-14T22:07:21Z", url: "https://www.twitch.tv/viciouscode" },
+        live: { isLive: true, title: "Test show", game: "DJs", viewers: 48, startedAt: "2026-12-08T17:30:04Z" },
+      }));
+      return;
+    }
     if (req.url === "/api/live") {
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify([]));
@@ -34,6 +45,7 @@ const upstream = await new Promise((resolve) => {
 const upstreamPort = upstream.address().port;
 process.env.LIVE_STATE_URL = `http://127.0.0.1:${upstreamPort}/api/live`;
 process.env.STREAM_UPSTREAM_URL = `http://127.0.0.1:${upstreamPort}`;
+process.env.PROFILE_URL = `http://127.0.0.1:${upstreamPort}/api/dj-profile`;
 
 const { app } = await import("../server.mjs");
 
@@ -88,6 +100,22 @@ describe("STArchive Broadcast server", () => {
       }
       assert.strictEqual(typeof entry.live, "boolean");
     }
+  });
+
+  it("serves a normalised profile for a known DJ", async () => {
+    const res = await fetch(`${baseUrl}/api/dj/viciouscode`);
+    assert.strictEqual(res.status, 200);
+    const body = await res.json();
+    assert.strictEqual(body.id, "viciouscode");
+    assert.strictEqual(body.bio, "Test bio");
+    assert.strictEqual(body.socials.twitch, "https://www.twitch.tv/viciouscode");
+    assert.strictEqual(body.live.isLive, true);
+    assert.strictEqual(body.live.viewers, 48);
+  });
+
+  it("returns 404 for a profile request for an unknown DJ", async () => {
+    const res = await fetch(`${baseUrl}/api/dj/not-a-real-dj`);
+    assert.strictEqual(res.status, 404);
   });
 
   it("sets CSP header containing Twitch frame-src", async () => {

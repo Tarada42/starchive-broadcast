@@ -22,10 +22,18 @@ const LIVE_FETCH_TIMEOUT_MS = 3_000;
 let liveCache = null;
 let liveCacheAt = 0;
 
-function normalizeLiveId(item) {
-  if (typeof item === "string") return item;
-  if (item && typeof item === "object" && typeof item.id === "string") return item.id;
-  return null;
+// Normalises one upstream entry into { id, viewers, title, game, startedAt }.
+function normalizeLiveEntry(item) {
+  if (typeof item === "string") return { id: item };
+  if (!item || typeof item !== "object" || typeof item.id !== "string") return null;
+  const twitch = item.twitch && typeof item.twitch === "object" ? item.twitch : {};
+  return {
+    id: item.id,
+    viewers: Number.isFinite(twitch.viewers) ? twitch.viewers : null,
+    title: typeof twitch.title === "string" ? twitch.title : null,
+    game: typeof twitch.game === "string" ? twitch.game : null,
+    startedAt: typeof twitch.startedAt === "string" ? twitch.startedAt : null,
+  };
 }
 
 async function getLiveIds() {
@@ -44,18 +52,14 @@ async function getLiveIds() {
     clearTimeout(timeout);
     if (!res.ok) throw new Error(`upstream ${res.status}`);
     const body = await res.json();
-    const ids = new Set(
-      Array.isArray(body)
-        ? body.map(normalizeLiveId).filter(Boolean)
-        : []
-    );
-    liveCache = ids;
+    const entries = Array.isArray(body) ? body.map(normalizeLiveEntry).filter(Boolean) : [];
+    liveCache = new Map(entries.map((entry) => [entry.id, entry]));
     liveCacheAt = now;
     return ids;
   } catch (e) {
     clearTimeout(timeout);
     if (liveCache) return liveCache; // serve stale on failure
-    return new Set();
+    return new Map();
   }
 }
 
@@ -124,15 +128,85 @@ app.get("/healthz", (req, res) => {
 // Roster API (merged with live state)
 app.get("/api/roster", async (req, res) => {
   try {
-    const liveIds = await getLiveIds();
-    const merged = roster.map((entry) => ({
-      ...entry,
-      live: liveIds.has(entry.id),
-    }));
+    const liveState = await getLiveIds();
+    const merged = roster.map((entry) => {
+      const live = liveState.get(entry.id);
+      return {
+        ...entry,
+        live: Boolean(live),
+        viewers: live?.viewers ?? null,
+        title: live?.title ?? null,
+        game: live?.game ?? null,
+        startedAt: live?.startedAt ?? null,
+      };
+    });
     res.status(200).json(merged);
   } catch (e) {
     // Fallback should already be handled by getLiveIds, but keep this defensive.
     res.status(200).json(roster.map((entry) => ({ ...entry, live: false })));
+  }
+});
+
+// Per-DJ profile (bio, socials, live title/viewers) proxied and cached.
+const PROFILE_URL = process.env.PROFILE_URL || "https://webapp.streambox.space/api/dj-profile";
+const PROFILE_TTL_MS = 30_000;
+const PROFILE_TIMEOUT_MS = 4_000;
+const profileCache = new Map();
+
+app.get("/api/dj/:dj", async (req, res) => {
+  const id = sanitizeDj(req.params.dj);
+  if (!id || !rosterIds.has(id)) {
+    return res.status(404).json({ error: "unknown dj" });
+  }
+
+  const now = Date.now();
+  const hit = profileCache.get(id);
+  if (hit && now - hit.at < PROFILE_TTL_MS) {
+    return res.json(hit.data);
+  }
+
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), PROFILE_TIMEOUT_MS);
+  try {
+    const upstreamRes = await fetch(`${PROFILE_URL}?dj=${encodeURIComponent(id)}`, {
+      signal: ctrl.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timeout);
+    if (!upstreamRes.ok) throw new Error(`upstream ${upstreamRes.status}`);
+
+    const body = await upstreamRes.json();
+    const profile = body?.profile || {};
+    const socials = body?.socials && typeof body.socials === "object" ? body.socials : {};
+    const live = body?.live && typeof body.live === "object" ? body.live : null;
+
+    const data = {
+      id,
+      name: typeof profile.displayName === "string" ? profile.displayName : null,
+      avatar: typeof profile.avatar === "string" ? profile.avatar : null,
+      createdAt: typeof profile.createdAt === "string" ? profile.createdAt : null,
+      url: typeof profile.url === "string" ? profile.url : null,
+      bio: typeof body?.bio === "string" ? body.bio : null,
+      socials: Object.fromEntries(
+        Object.entries(socials).filter(([, v]) => typeof v === "string" && /^https?:\/\//.test(v))
+      ),
+      live: live
+        ? {
+            isLive: Boolean(live.isLive),
+            title: typeof live.title === "string" ? live.title : null,
+            game: typeof live.game === "string" ? live.game : null,
+            viewers: Number.isFinite(live.viewers) ? live.viewers : null,
+            startedAt: typeof live.startedAt === "string" ? live.startedAt : null,
+          }
+        : { isLive: false, title: null, game: null, viewers: null, startedAt: null },
+    };
+
+    profileCache.set(id, { at: now, data });
+    res.json(data);
+  } catch (err) {
+    clearTimeout(timeout);
+    if (hit) return res.json({ ...hit.data, stale: true });
+    res.status(502).json({ error: "profile unavailable" });
   }
 });
 
