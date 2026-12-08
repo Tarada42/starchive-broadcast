@@ -351,7 +351,7 @@
       title.textContent = set.title || set.date || "Recording";
       const meta = document.createElement("span");
       meta.className = "set-meta";
-      meta.textContent = [set.date, set.size].filter(Boolean).join(" · ");
+      meta.textContent = set.size ? `${set.size} recording` : "recording";
       body.append(title, meta);
 
       btn.append(icon, body);
