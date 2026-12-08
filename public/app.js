@@ -415,6 +415,7 @@
     if (!set?.url) return;
     state.mode = "archive";
     state.currentSet = set;
+    els.play.disabled = false;
     els.flagLive.hidden = true;
     els.flagGenre.textContent = "REPLAY";
     els.flagGenre.hidden = false;
@@ -427,6 +428,7 @@
       if (!state.playing) markFailed("The recording did not start. Press retry.");
     }, 6000);
     audio.src = set.url;
+    updateTransport();
     audio.play().then(markPlaying).catch(() => markFailed("Could not play this recording."));
     [...els.archiveList.querySelectorAll(".set")].forEach((el) => el.classList.remove("playing"));
     const buttons = [...els.archiveList.querySelectorAll(".set")];
@@ -493,7 +495,7 @@
       btn.disabled = !canSeek;
       btn.title = canSeek ? "30 seconds" : "Not available on a live stream";
     }
-    els.stop.disabled = audio.paused && !audio.currentSrc;
+    els.stop.disabled = !state.playing && !state.currentSet;
   }
 
   function stopPlayback() {
@@ -511,6 +513,8 @@
     els.elapsed.textContent = "0:00";
     showPlayerMessage("Stopped.");
     els.retry.hidden = true;
+    const dj = state.roster.find((d) => d.id === state.selectedId);
+    els.play.disabled = !dj || !dj.live;
     updateTransport();
   }
 
