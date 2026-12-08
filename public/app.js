@@ -324,6 +324,34 @@
     els.play.setAttribute("aria-label", "Play stream");
   }
 
+  let startTimer = null;
+
+  function markPlaying() {
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+    state.playing = true;
+    els.play.classList.add("is-playing");
+    els.play.setAttribute("aria-pressed", "true");
+    els.play.setAttribute("aria-label", "Pause stream");
+    showPlayerMessage("");
+    els.retry.hidden = true;
+  }
+
+  function markFailed(text) {
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+    state.playing = false;
+    els.play.classList.remove("is-playing");
+    els.play.setAttribute("aria-pressed", "false");
+    els.play.setAttribute("aria-label", "Play stream");
+    showPlayerMessage(text);
+    els.retry.hidden = false;
+  }
+
   function startAudio() {
     const dj = state.roster.find((d) => d.id === state.selectedId);
     if (!dj || !dj.live) return;
@@ -331,16 +359,16 @@
     if (audio.src !== new URL(src, location.href).href) {
       audio.src = src;
     }
-    audio.play().then(() => {
-      state.playing = true;
-      els.play.classList.add("is-playing");
-      els.play.setAttribute("aria-pressed", "true");
-      els.play.setAttribute("aria-label", "Pause stream");
-      showPlayerMessage("");
-      els.retry.hidden = true;
-    }).catch(() => {
-      showPlayerMessage("Playback was blocked or the stream is unavailable.");
-      els.retry.hidden = false;
+    showPlayerMessage("Connecting…");
+    // A stream that never starts leaves play() pending forever; time it out so
+    // the interface says something instead of silently doing nothing.
+    if (startTimer) clearTimeout(startTimer);
+    startTimer = setTimeout(() => {
+      if (!state.playing) markFailed("The stream did not start. Press retry.");
+    }, 5000);
+
+    audio.play().then(markPlaying).catch(() => {
+      markFailed("Playback was blocked or the stream is unavailable.");
     });
   }
 
@@ -362,6 +390,8 @@
     audio.load();
     startAudio();
   });
+
+  audio.addEventListener("playing", markPlaying);
 
   audio.addEventListener("timeupdate", () => {
     els.elapsed.textContent = fmtTime(audio.currentTime);
