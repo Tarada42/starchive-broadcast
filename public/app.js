@@ -5,6 +5,7 @@
     roster: [],
     selectedId: null,
     filter: "",
+    offlineSort: "recent",
     detail: null,
     playing: false,
     mode: "live",
@@ -19,6 +20,7 @@
     offlineList: $("offline-list"),
     liveCount: $("live-count"),
     offlineCount: $("offline-count"),
+    offlineSort: $("offline-sort"),
     search: $("search"),
     rail: $("rail"),
     railToggle: $("rail-toggle"),
@@ -153,11 +155,15 @@
     }
 
     const live = state.roster.filter((d) => d.live && matches(d));
-    // Most recently active first: the archive folder's last write time is the
-    // best signal we have for "who was on last".
-    const offline = state.roster
-      .filter((d) => !d.live && matches(d))
-      .sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
+    // Default order is "who was on last" (archive folder mtime); the header
+    // select can switch to alphabetical without touching anything else.
+    const offline = state.roster.filter((d) => !d.live && matches(d));
+    if (state.offlineSort === "az" || state.offlineSort === "za") {
+      const dir = state.offlineSort === "az" ? 1 : -1;
+      offline.sort((a, b) => dir * (a.name || a.id).localeCompare(b.name || b.id, undefined, { sensitivity: "base" }));
+    } else {
+      offline.sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
+    }
 
     els.liveList.innerHTML = "";
     els.offlineList.innerHTML = "";
@@ -717,6 +723,20 @@
   }
 
   /* ---------------- events ---------------- */
+
+  try {
+    const saved = localStorage.getItem("offlineSort");
+    if (saved === "az" || saved === "za" || saved === "recent") {
+      state.offlineSort = saved;
+      els.offlineSort.value = saved;
+    }
+  } catch (err) {}
+
+  els.offlineSort.addEventListener("change", () => {
+    state.offlineSort = els.offlineSort.value;
+    try { localStorage.setItem("offlineSort", state.offlineSort); } catch (err) {}
+    renderRail();
+  });
 
   els.search.addEventListener("input", () => {
     state.filter = els.search.value.trim();

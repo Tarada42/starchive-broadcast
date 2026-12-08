@@ -34,7 +34,17 @@
         <ul id="live-list"></ul>
       </section>
       <section class="off-sec" aria-labelledby="off-head">
-        <div class="sec-head" id="off-head">Offline <span class="count" id="offline-count">0</span></div>
+        <div class="sec-head" id="off-head">
+          <span>Offline <span class="count" id="offline-count">0</span></span>
+          <label class="sort-wrap">
+            <span class="visually-hidden">Sort offline DJs</span>
+            <select id="offline-sort" class="sort">
+              <option value="recent">Recent</option>
+              <option value="az">A–Z</option>
+              <option value="za">Z–A</option>
+            </select>
+          </label>
+        </div>
         <div class="off-scroll" id="offline-list"></div>
       </section>
     </div>
