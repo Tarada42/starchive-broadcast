@@ -194,9 +194,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .flag-right { margin-left: auto; }
 
 .player-msg {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  padding: 24px; text-align: center; color: var(--muted); font-size: 12.5px;
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 24px; text-align: center; color: #e6e6f2; font-size: 12.5px;
+  background: rgba(5, 5, 10, .55);
 }
+
+.player-msg .retry { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 600; }
 
 .transport {
   display: flex; align-items: center; gap: 12px;

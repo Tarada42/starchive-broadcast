@@ -24,6 +24,7 @@
     stage: $("stage"),
     art: $("player-art"),
     playerMsg: $("player-msg"),
+    playerMsgText: $("player-msg-text"),
     flagLive: $("flag-live"),
     flagGenre: $("flag-genre"),
     flagViewers: $("flag-viewers"),
@@ -173,9 +174,11 @@
     });
   }
 
-  function showPlayerMessage(text) {
-    els.playerMsg.textContent = text || "";
+  function showPlayerMessage(text, showRetry = false) {
+    els.playerMsgText.textContent = text || "";
     els.playerMsg.hidden = !text;
+    if (!text) els.retry.hidden = true;
+    else if (showRetry) els.retry.hidden = false;
   }
 
   function renderOfflineStage(dj) {
@@ -348,8 +351,7 @@
     els.play.classList.remove("is-playing");
     els.play.setAttribute("aria-pressed", "false");
     els.play.setAttribute("aria-label", "Play stream");
-    showPlayerMessage(text);
-    els.retry.hidden = false;
+    showPlayerMessage(text, true);
   }
 
   function startAudio() {
