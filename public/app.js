@@ -70,6 +70,17 @@
     return `${m}:${sec}`;
   };
 
+  const relFromMs = (ms) => {
+    if (!Number.isFinite(ms)) return "";
+    const mins = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    if (mins < 60) return `${mins} min ago`;
+    const hours = Math.round(mins / 60);
+    if (hours < 36) return `${hours} h ago`;
+    const days = Math.round(hours / 24);
+    if (days < 60) return `${days} days ago`;
+    return `${Math.round(days / 30)} months ago`;
+  };
+
   const relTime = (iso) => {
     if (!iso) return "";
     const then = new Date(iso).getTime();
@@ -110,7 +121,7 @@
     name.textContent = dj.name || dj.id;
     const sub = document.createElement("span");
     sub.className = "sub";
-    sub.textContent = isLive ? "on air" : "offline";
+    sub.textContent = isLive ? "on air" : (dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
     meta.append(name, sub);
 
     btn.append(img, meta);
@@ -141,7 +152,11 @@
     }
 
     const live = state.roster.filter((d) => d.live && matches(d));
-    const offline = state.roster.filter((d) => !d.live && matches(d));
+    // Most recently active first: the archive folder's last write time is the
+    // best signal we have for "who was on last".
+    const offline = state.roster
+      .filter((d) => !d.live && matches(d))
+      .sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
 
     els.liveList.innerHTML = "";
     els.offlineList.innerHTML = "";
@@ -261,6 +276,7 @@
       ["Handle", `@${dj.id}`],
       ["Joined Twitch", detail?.createdAt ? new Date(detail.createdAt).toLocaleDateString("en-GB", { year: "numeric", month: "short" }) : "unknown"],
       ["Now", live ? `live${Number.isFinite(detail.live.viewers) ? ` · ${detail.live.viewers} watching` : ""}` : "offline"],
+      ["Last seen", dj.lastSeenAt ? relFromMs(dj.lastSeenAt) : "no recordings"],
       ["Archive", `${ARCHIVE_BASE.replace("https://", "")}/${dj.id}/`],
     ];
     for (const [k, v] of facts) {
