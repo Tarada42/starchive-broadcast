@@ -254,7 +254,7 @@
     els.aboutBio.textContent = bio || "This DJ has not written a profile yet.";
     els.aboutFacts.innerHTML = "";
     const facts = [
-      ["Twitch", detail?.name || dj.name || dj.id],
+      ["Display name", detail?.name || dj.name || dj.id],
       ["Handle", `@${dj.id}`],
       ["Joined Twitch", detail?.createdAt ? new Date(detail.createdAt).toLocaleDateString("en-GB", { year: "numeric", month: "short" }) : "unknown"],
       ["Now", live ? `live${Number.isFinite(detail.live.viewers) ? ` · ${detail.live.viewers} watching` : ""}` : "offline"],
