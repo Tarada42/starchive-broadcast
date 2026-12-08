@@ -162,7 +162,9 @@
       const dir = state.offlineSort === "az" ? 1 : -1;
       offline.sort((a, b) => dir * (a.name || a.id).localeCompare(b.name || b.id, undefined, { sensitivity: "base" }));
     } else if (state.offlineSort === "oldest") {
-      offline.sort((a, b) => (a.lastSetAt || 0) - (b.lastSetAt || 0));
+      // DJs with no archived set are not "oldest" — they sink to the bottom.
+      const key = (d) => (d.lastSetAt == null ? Number.POSITIVE_INFINITY : d.lastSetAt);
+      offline.sort((a, b) => key(a) - key(b));
     } else {
       offline.sort((a, b) => (b.lastSetAt || 0) - (a.lastSetAt || 0));
     }
