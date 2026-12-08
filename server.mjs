@@ -1,5 +1,6 @@
 import express from "express";
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -102,6 +103,20 @@ app.use((req, res, next) => {
   next();
 });
 
+// Asset version: a hash of the two files that change most, so an open tab
+// cannot keep running yesterday's JavaScript after a deploy.
+const ASSET_V = createHash("sha1")
+  .update(readFileSync(join(__dirname, "public", "app.js")))
+  .update(readFileSync(join(__dirname, "public", "styles.css")))
+  .digest("hex")
+  .slice(0, 10);
+
+function sendIndex(res) {
+  const html = readFileSync(join(__dirname, "public", "index.html"), "utf8").replaceAll("{{ASSET_V}}", ASSET_V);
+  res.setHeader("Cache-Control", "no-store");
+  res.type("html").send(html);
+}
+
 // Static files with sensible cache headers
 app.use(
   express.static(join(__dirname, "public"), {
@@ -116,6 +131,8 @@ app.use(
     },
   })
 );
+
+app.get("/", (req, res) => sendIndex(res));
 
 // Health endpoint
 app.get("/healthz", (req, res) => {
@@ -418,7 +435,7 @@ app.get("/stream/:dj", async (req, res) => {
 app.get("/:dj", (req, res) => {
   const dj = String(req.params.dj || "");
   if (rosterIds.has(dj)) {
-    return res.sendFile(join(__dirname, "public", "index.html"));
+    return sendIndex(res);
   }
   res.status(404).json({ error: "Not found" });
 });
