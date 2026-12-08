@@ -120,6 +120,7 @@ function sendIndex(res) {
 // Static files with sensible cache headers
 app.use(
   express.static(join(__dirname, "public"), {
+    index: false,
     setHeaders: (res, path) => {
       if (path.endsWith(".html")) {
         res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
