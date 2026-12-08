@@ -12,11 +12,6 @@ const upstreamRequests = new Set();
 const upstream = await new Promise((resolve) => {
   const s = http.createServer((req, res) => {
     upstreamRequests.add(req.url);
-    if (req.url === "/api/artists") {
-      res.setHeader("Content-Type", "application/json");
-      res.end(JSON.stringify([{ id: "viciouscode", name: "viciouscode", displayName: "viciouscode", date: "08-Dec-2026 18:31" }]));
-      return;
-    }
     if (req.url.startsWith("/api/tracks")) {
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify([
@@ -59,7 +54,6 @@ process.env.LIVE_STATE_URL = `http://127.0.0.1:${upstreamPort}/api/live`;
 process.env.STREAM_UPSTREAM_URL = `http://127.0.0.1:${upstreamPort}`;
 process.env.PROFILE_URL = `http://127.0.0.1:${upstreamPort}/api/dj-profile`;
 process.env.TRACKS_URL = `http://127.0.0.1:${upstreamPort}/api/tracks`;
-process.env.ARTISTS_URL = `http://127.0.0.1:${upstreamPort}/api/artists`;
 
 const { app } = await import("../server.mjs");
 
@@ -116,13 +110,13 @@ describe("STArchive Broadcast server", () => {
     }
   });
 
-  it("exposes lastSeenAt parsed from the archive listing", async () => {
+  it("exposes a lastSetAt field (null until the archive index has run)", async () => {
     const res = await fetch(`${baseUrl}/api/roster`);
     const body = await res.json();
     const entry = body.find((d) => d.id === "viciouscode");
     assert.ok(entry, "viciouscode should be in the roster");
-    assert.strictEqual(typeof entry.lastSeenAt, "number");
-    assert.ok(entry.lastSeenAt > 0);
+    assert.ok("lastSetAt" in entry, "lastSetAt should always be present");
+    assert.ok(entry.lastSetAt === null || typeof entry.lastSetAt === "number");
   });
 
   it("serves a normalised profile for a known DJ", async () => {

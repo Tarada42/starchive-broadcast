@@ -5,7 +5,7 @@
     roster: [],
     selectedId: null,
     filter: "",
-    offlineSort: "recent",
+    offlineSort: "newest",
     detail: null,
     playing: false,
     mode: "live",
@@ -126,7 +126,7 @@
     name.textContent = dj.name || dj.id;
     const sub = document.createElement("span");
     sub.className = "sub";
-    sub.textContent = isLive ? "on air" : (dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
+    sub.textContent = isLive ? "on air" : (dj.lastSetAt ? `last set ${relFromMs(dj.lastSetAt)}` : "no archived sets");
     meta.append(name, sub);
 
     btn.append(img, meta);
@@ -161,8 +161,10 @@
     if (state.offlineSort === "az" || state.offlineSort === "za") {
       const dir = state.offlineSort === "az" ? 1 : -1;
       offline.sort((a, b) => dir * (a.name || a.id).localeCompare(b.name || b.id, undefined, { sensitivity: "base" }));
+    } else if (state.offlineSort === "oldest") {
+      offline.sort((a, b) => (a.lastSetAt || 0) - (b.lastSetAt || 0));
     } else {
-      offline.sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
+      offline.sort((a, b) => (b.lastSetAt || 0) - (a.lastSetAt || 0));
     }
 
     els.liveList.innerHTML = "";
@@ -244,7 +246,7 @@
       if (Number.isFinite(detail.live.viewers)) metaBits.push(`${detail.live.viewers} watching`);
       if (detail.live.startedAt) metaBits.push(`on air since ${relTime(detail.live.startedAt)}`);
     } else {
-      metaBits.push(dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
+      metaBits.push(dj.lastSetAt ? `last set ${relFromMs(dj.lastSetAt)}` : "offline");
     }
     if (detail?.createdAt) metaBits.push(`on Twitch since ${new Date(detail.createdAt).getFullYear()}`);
     els.meta.textContent = metaBits.join(" · ");
@@ -287,7 +289,7 @@
       ["Handle", `@${dj.id}`],
       ["Joined Twitch", detail?.createdAt ? new Date(detail.createdAt).toLocaleDateString("en-GB", { year: "numeric", month: "short" }) : "unknown"],
       ["Now", live ? `live${Number.isFinite(detail.live.viewers) ? ` · ${detail.live.viewers} watching` : ""}` : "offline"],
-      ["Last seen", dj.lastSeenAt ? relFromMs(dj.lastSeenAt) : "no recordings"],
+      ["Last set", dj.lastSetAt ? relFromMs(dj.lastSetAt) : "no recordings"],
       ["Archive", `${ARCHIVE_BASE.replace("https://", "")}/${dj.id}/`],
     ];
     for (const [k, v] of facts) {
@@ -653,7 +655,7 @@
     els.title.textContent = dj.name || id;
     els.meta.textContent = dj.live
       ? "live"
-      : (dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
+      : (dj.lastSetAt ? `last set ${relFromMs(dj.lastSetAt)}` : "offline");
     if (dj.avatar) {
       els.art.src = dj.avatar;
       els.art.hidden = false;
@@ -684,7 +686,7 @@
       renderDetail(dj, detail);
     } catch (err) {
       renderDetail(dj, null);
-      els.meta.textContent = dj.live ? "live" : (dj.lastSeenAt ? `last seen ${relFromMs(dj.lastSeenAt)}` : "offline");
+      els.meta.textContent = dj.live ? "live" : (dj.lastSetAt ? `last set ${relFromMs(dj.lastSetAt)}` : "offline");
       els.homeText.textContent = "Profile details are unavailable right now; the archive and chat still work.";
     }
   }
@@ -726,7 +728,7 @@
 
   try {
     const saved = localStorage.getItem("offlineSort");
-    if (saved === "az" || saved === "za" || saved === "recent") {
+    if (["newest", "oldest", "az", "za"].includes(saved)) {
       state.offlineSort = saved;
       els.offlineSort.value = saved;
     }

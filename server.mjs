@@ -1,5 +1,5 @@
 import express from "express";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -55,7 +55,7 @@ async function getLiveIds() {
     const entries = Array.isArray(body) ? body.map(normalizeLiveEntry).filter(Boolean) : [];
     liveCache = new Map(entries.map((entry) => [entry.id, entry]));
     liveCacheAt = now;
-    return ids;
+    return liveCache;
   } catch (e) {
     clearTimeout(timeout);
     if (liveCache) return liveCache; // serve stale on failure
@@ -129,7 +129,7 @@ app.get("/healthz", (req, res) => {
 // Roster API (merged with live state)
 app.get("/api/roster", async (req, res) => {
   try {
-    const [liveState, lastSeen] = await Promise.all([getLiveIds(), getLastSeen()]);
+    const liveState = await getLiveIds();
     const merged = roster.map((entry) => {
       const live = liveState.get(entry.id);
       return {
@@ -139,7 +139,7 @@ app.get("/api/roster", async (req, res) => {
         title: live?.title ?? null,
         game: live?.game ?? null,
         startedAt: live?.startedAt ?? null,
-        lastSeenAt: lastSeen.get(entry.id) ?? null,
+        lastSetAt: lastSetIndex.get(entry.id) ?? null,
       };
     });
     res.status(200).json(merged);
@@ -149,46 +149,69 @@ app.get("/api/roster", async (req, res) => {
   }
 });
 
-// Last-seen approximation: the archive folder's most recent write time.
-const ARTISTS_URL = process.env.ARTISTS_URL || "https://webapp.streambox.space/api/artists";
-const ARTISTS_TTL_MS = 5 * 60_000;
-let lastSeenCache = null;
-let lastSeenAt = 0;
+// Archive recency index: newest recorded set per DJ, read from the public listings.
+const ARCHIVE_BASE = process.env.ARCHIVE_BASE || "https://starchive.streambox.space";
+const ARCHIVE_SOURCES = { burner71: "https://burner71.streambox.space" };
+const INDEX_FILE = join(__dirname, "data", "last-set.json");
+const INDEX_REFRESH_MS = 45 * 60_000;
+const lastSetIndex = new Map();
 
-const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-
-function parseArchiveDate(value) {
-  const m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})\s+(\d{2}):(\d{2})$/.exec(String(value || "").trim());
-  if (!m || !(m[2] in MONTHS)) return null;
-  const ms = Date.UTC(Number(m[3]), MONTHS[m[2]], Number(m[1]), Number(m[4]), Number(m[5]));
-  return Number.isFinite(ms) ? ms : null;
+function loadIndex() {
+  try {
+    const raw = JSON.parse(readFileSync(INDEX_FILE, "utf8"));
+    for (const [id, ms] of Object.entries(raw.sets || {})) {
+      if (Number.isFinite(ms)) lastSetIndex.set(id, ms);
+    }
+  } catch (err) {
+    // First boot, or a corrupt file: the index starts empty and fills in the background.
+  }
 }
 
-async function getLastSeen() {
-  const now = Date.now();
-  if (lastSeenCache && now - lastSeenAt < ARTISTS_TTL_MS) return lastSeenCache;
-
-  const ctrl = new AbortController();
-  const timeout = setTimeout(() => ctrl.abort(), 5_000);
+function saveIndex() {
   try {
-    const res = await fetch(ARTISTS_URL, { signal: ctrl.signal, headers: { Accept: "application/json" } });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error(`upstream ${res.status}`);
-    const body = await res.json();
-    const map = new Map();
-    for (const item of Array.isArray(body) ? body : []) {
-      if (!item || typeof item.id !== "string") continue;
-      const ms = parseArchiveDate(item.date);
-      if (ms !== null) map.set(item.id, ms);
-    }
-    lastSeenCache = map;
-    lastSeenAt = now;
-    return map;
+    writeFileSync(INDEX_FILE, JSON.stringify({ updated: Date.now(), sets: Object.fromEntries(lastSetIndex) }, null, 1));
   } catch (err) {
-    clearTimeout(timeout);
-    if (lastSeenCache) return lastSeenCache;
-    return new Map();
+    // A read-only filesystem is fine; the index simply will not persist.
   }
+}
+
+const MONTHS_SHORT = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+
+function newestDateInListing(html) {
+  let newest = null;
+  const rowRe = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+  let row;
+  while ((row = rowRe.exec(html)) !== null) {
+    const m = /(\d{1,2})-([A-Za-z]{3})-(\d{4})\s+(\d{2}):(\d{2})/.exec(row[1]);
+    if (!m || !(m[2] in MONTHS_SHORT)) continue;
+    const ms = Date.UTC(Number(m[3]), MONTHS_SHORT[m[2]], Number(m[1]), Number(m[4]), Number(m[5]));
+    if (Number.isFinite(ms) && (newest === null || ms > newest)) newest = ms;
+  }
+  return newest;
+}
+
+async function refreshArchiveIndex() {
+  const ids = roster.map((entry) => entry.id);
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < ids.length) {
+      const id = ids[cursor++];
+      const base = ARCHIVE_SOURCES[id] || ARCHIVE_BASE;
+      try {
+        const res = await fetch(`${base}/${encodeURIComponent(id)}/`, {
+          signal: AbortSignal.timeout(12_000),
+          headers: { Accept: "text/html" },
+        });
+        if (!res.ok) continue;
+        const newest = newestDateInListing(await res.text());
+        if (newest !== null) lastSetIndex.set(id, newest);
+      } catch (err) {
+        // One unreachable listing must not stall the rest.
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  saveIndex();
 }
 
 // Per-DJ profile (bio, socials, live title/viewers) proxied and cached.
@@ -406,6 +429,10 @@ app.use((req, res) => {
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  loadIndex();
+  setTimeout(() => { refreshArchiveIndex().catch(() => {}); }, 5_000);
+  setInterval(() => { refreshArchiveIndex().catch(() => {}); }, INDEX_REFRESH_MS);
+
   app.listen(PORT, HOST, () => {
     console.log(`STArchive Broadcast listening on ${HOST}:${PORT}`);
   });
