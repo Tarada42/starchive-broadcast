@@ -31,6 +31,9 @@
     flagGenre: $("flag-genre"),
     flagViewers: $("flag-viewers"),
     play: $("play"),
+    skipBack: $("skip-back"),
+    skipForward: $("skip-forward"),
+    stop: $("stop"),
     progress: $("progress"),
     progressFill: $("progress-fill"),
     elapsed: $("elapsed"),
@@ -459,6 +462,7 @@
     }
     state.playing = true;
     els.play.classList.add("is-playing");
+    updateTransport();
     els.play.setAttribute("aria-pressed", "true");
     els.play.setAttribute("aria-label", "Pause stream");
     showPlayerMessage("");
@@ -475,6 +479,44 @@
     els.play.setAttribute("aria-pressed", "false");
     els.play.setAttribute("aria-label", "Play stream");
     showPlayerMessage(text, true);
+  }
+
+  const SEEK_STEP = 30;
+
+  function isSeekable() {
+    return Number.isFinite(audio.duration) && audio.duration > 0;
+  }
+
+  function updateTransport() {
+    const canSeek = isSeekable();
+    for (const btn of [els.skipBack, els.skipForward]) {
+      btn.disabled = !canSeek;
+      btn.title = canSeek ? "30 seconds" : "Not available on a live stream";
+    }
+    els.stop.disabled = audio.paused && !audio.currentSrc;
+  }
+
+  function stopPlayback() {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    state.playing = false;
+    state.currentSet = null;
+    els.play.classList.remove("is-playing");
+    els.play.setAttribute("aria-pressed", "false");
+    els.play.setAttribute("aria-label", "Play stream");
+    els.progressFill.style.width = "0";
+    els.progress.setAttribute("aria-valuenow", "0");
+    els.progress.classList.remove("is-live");
+    els.elapsed.textContent = "0:00";
+    showPlayerMessage("Stopped.");
+    els.retry.hidden = true;
+    updateTransport();
+  }
+
+  function skip(seconds) {
+    if (!isSeekable()) return;
+    audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + seconds));
   }
 
   function startAudio() {
@@ -509,6 +551,27 @@
     }
   });
 
+  els.skipBack.addEventListener("click", () => skip(-SEEK_STEP));
+  els.skipForward.addEventListener("click", () => skip(SEEK_STEP));
+  els.stop.addEventListener("click", stopPlayback);
+
+  document.addEventListener("keydown", (ev) => {
+    const tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.code === "Space") {
+      ev.preventDefault();
+      els.play.click();
+      return;
+    }
+    if (ev.key === "ArrowLeft" && isSeekable()) {
+      ev.preventDefault();
+      skip(-SEEK_STEP);
+    } else if (ev.key === "ArrowRight" && isSeekable()) {
+      ev.preventDefault();
+      skip(SEEK_STEP);
+    }
+  });
+
   els.retry.addEventListener("click", () => {
     els.retry.hidden = true;
     showPlayerMessage("");
@@ -516,7 +579,21 @@
     startAudio();
   });
 
-  audio.addEventListener("playing", markPlaying);
+  audio.addEventListener("playing", () => {
+    markPlaying();
+    updateTransport();
+  });
+
+  audio.addEventListener("loadedmetadata", updateTransport);
+  audio.addEventListener("durationchange", updateTransport);
+  audio.addEventListener("emptied", updateTransport);
+  audio.addEventListener("ended", () => {
+    state.playing = false;
+    els.play.classList.remove("is-playing");
+    els.play.setAttribute("aria-pressed", "false");
+    showPlayerMessage("Finished.");
+    updateTransport();
+  });
 
   audio.addEventListener("timeupdate", () => {
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
