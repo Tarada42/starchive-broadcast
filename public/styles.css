@@ -1,15 +1,16 @@
 :root {
-  --bg: #0a0a0f;
-  --panel: #11111c;
-  --panel-2: #1a1a2b;
-  --panel-3: #232338;
-  --line: #2a2a40;
-  --ink: #f0f0f8;
-  --muted: #a0a0b8;
-  --dim: #6f6f8a;
-  --accent: #a855f7;
-  --accent-ink: #170a26;
-  --live: #ef4444;
+  /* Twitch dark palette: #0e0e10 page, #18181b panels, #1f1f23 raised, #26262c hover */
+  --bg: #0e0e10;
+  --panel: #18181b;
+  --panel-2: #1f1f23;
+  --panel-3: #26262c;
+  --line: #2f2f35;
+  --ink: #ffffff;
+  --muted: #adadb8;
+  --dim: #8f8f99;
+  --accent: #9147ff;
+  --accent-ink: #ffffff;
+  --live: #eb0400;
   --rail: 248px;
   --chat: 340px;
 }
@@ -22,7 +23,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 13px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 500 13px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -171,7 +172,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #05050a;
+  background: #000;
   aspect-ratio: 16 / 9;
   max-height: 378px;
 }
@@ -196,7 +197,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .flag {
   background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.14);
-  border-radius: 3px; padding: 2px 6px; font-size: 10.5px; color: #e8e8f3;
+  border-radius: 3px; padding: 2px 6px; font-size: 10.5px; color: #fff;
 }
 
 .flag-right { margin-left: auto; }
@@ -204,8 +205,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .player-msg {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  padding: 24px; text-align: center; color: #e6e6f2; font-size: 12.5px;
-  background: rgba(5, 5, 10, .55);
+  padding: 24px; text-align: center; color: #fff; font-size: 12.5px;
+  background: rgba(0, 0, 0, .55);
 }
 
 .player-msg .retry { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 600; }
