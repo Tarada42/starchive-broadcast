@@ -17,8 +17,8 @@
 }
 
 :root {
-  /* Twitch dark palette: #0e0e10 page, #18181b panels, #1f1f23 raised, #26262c hover */
-  --bg: #0e0e10;
+  /* Twitch dark shell: #000 page, #18181b panels, #1f1f23 raised, #26262c hover */
+  --bg: #000000;
   --panel: #18181b;
   --panel-2: #1f1f23;
   --panel-3: #26262c;
