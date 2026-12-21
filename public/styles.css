@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 500 13px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 600 14.5px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -62,9 +62,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .mark svg { width: 13px; height: 13px; }
 
-.brand b { font-size: 14px; letter-spacing: .2px; }
+.brand b { font-size: 15.5px; letter-spacing: .2px; }
 
-.rail-toggle { display: none; margin-left: auto; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.rail-toggle { display: none; margin-left: auto; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
 
 .search {
   margin: 0 12px 10px;
@@ -80,14 +80,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .search input {
   flex: 1; min-width: 0; background: none; border: 0; outline: none;
-  color: var(--ink); font: inherit; font-size: 12.5px;
+  color: var(--ink); font: inherit; font-size: 14px;
 }
 
 .search input::placeholder { color: var(--dim); }
 
 .nav { padding: 0 8px 6px; display: flex; flex-direction: column; gap: 1px; }
 
-.nav a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; font-weight: 700; font-size: 14.5px; }
 
 .nav a .ico { width: 17px; height: 17px; color: var(--muted); }
 
@@ -104,12 +104,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .sec-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px 6px;
-  font-size: 12px;
-  color: var(--muted); font-weight: 700;
+  font-size: 13px;
+  color: var(--muted); font-weight: 800;
   background: var(--panel);
 }
 
-.sec-head .count { letter-spacing: 0; text-transform: none; color: var(--dim); font-weight: 500; }
+.sec-head .count { letter-spacing: 0; text-transform: none; color: var(--dim); font-weight: 600; }
 
 .live-sec { flex: 0 0 auto; border-bottom: 1px solid var(--line); padding-bottom: 6px; max-height: 46%; overflow-y: auto; }
 
@@ -133,9 +133,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chan .meta { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
 
-.chan .name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chan .name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.chan .sub { font-size: 11.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chan .sub { font-size: 12.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .chan.live { background: rgba(239, 68, 68, .07); padding-left: 11px; }
 
@@ -148,7 +148,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chan.live .sub { color: #f0a6a6; }
 
-.listeners { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); flex: 0 0 auto; }
+.listeners { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); flex: 0 0 auto; }
 
 
 .chan.offline { opacity: .72; }
@@ -159,7 +159,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chan.sel { background: var(--panel-3); opacity: 1; }
 
-.me { border-top: 1px solid var(--line); padding: 9px 12px; color: var(--dim); font-size: 11.5px; }
+.me { border-top: 1px solid var(--line); padding: 9px 12px; color: var(--dim); font-size: 12.5px; }
 
 /* ---------------- stage ---------------- */
 
@@ -191,13 +191,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .flags { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 7px; align-items: center; }
 
 .flag-live {
-  background: var(--live); color: #fff; font-size: 10.5px; font-weight: 800;
+  background: var(--live); color: #fff; font-size: 11.5px; font-weight: 800;
   letter-spacing: .07em; padding: 2px 6px; border-radius: 3px;
 }
 
 .flag {
   background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.14);
-  border-radius: 3px; padding: 2px 6px; font-size: 10.5px; color: #fff;
+  border-radius: 3px; padding: 2px 6px; font-size: 11.5px; color: #fff;
 }
 
 .flag-right { margin-left: auto; }
@@ -205,11 +205,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .player-msg {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  padding: 24px; text-align: center; color: #fff; font-size: 12.5px;
+  padding: 24px; text-align: center; color: #fff; font-size: 14px;
   background: rgba(0, 0, 0, .55);
 }
 
-.player-msg .retry { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 600; }
+.player-msg .retry { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 700; }
 
 .transport {
   display: flex; align-items: center; gap: 12px;
@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ctl svg { width: 15px; height: 15px; }
 
-.ctl span { font-size: 9.5px; font-weight: 700; letter-spacing: .02em; }
+.ctl span { font-size: 10.5px; font-weight: 800; letter-spacing: .02em; }
 
 @media (hover: hover) {
   .ctl:hover:not(:disabled) { background: var(--panel-2); color: var(--ink); }
@@ -256,9 +256,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .progress.is-live i { width: 100%; opacity: .35; }
 
-.time { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 38px; }
+.time { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 38px; }
 
-.quality { font-size: 11px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+.quality { font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
 
 .vol { display: flex; align-items: center; gap: 6px; color: var(--muted); }
 
@@ -266,13 +266,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .vol input { width: 64px; accent-color: var(--accent); }
 
-.retry { font-size: 11.5px; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; color: var(--ink); }
+.retry { font-size: 12.5px; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; color: var(--ink); }
 
 .title-row { margin-top: 12px; display: flex; align-items: flex-start; gap: 14px; }
 
-.title-row h1 { margin: 0; font-size: 16px; font-weight: 700; }
+.title-row h1 { margin: 0; font-size: 17.5px; font-weight: 800; }
 
-.title-row .meta { display: flex; gap: 6px; color: var(--muted); font-size: 12.5px; margin-top: 4px; flex-wrap: wrap; }
+.title-row .meta { display: flex; gap: 6px; color: var(--muted); font-size: 14px; margin-top: 4px; flex-wrap: wrap; }
 
 .actions { margin-left: auto; display: flex; gap: 8px; flex: 0 0 auto; }
 
@@ -280,7 +280,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex; align-items: center; gap: 6px;
   border-radius: 6px; padding: 7px 11px;
   background: var(--panel-2); border: 1px solid var(--line);
-  font-weight: 600; font-size: 12.5px; white-space: nowrap;
+  font-weight: 700; font-size: 14px; white-space: nowrap;
 }
 
 @media (hover: hover) {
@@ -295,26 +295,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chan-row .who { min-width: 0; }
 
-.chan-row .who b { display: block; font-size: 13.5px; }
+.chan-row .who b { display: block; font-size: 15px; }
 
-.chan-row .who span { font-size: 11.5px; color: var(--dim); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chan-row .who span { font-size: 12.5px; color: var(--dim); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .tabs { display: flex; gap: 2px; margin-top: 12px; border-bottom: 1px solid var(--line); }
 
-.tabs button { padding: 8px 12px; font-weight: 600; font-size: 12.5px; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs button { padding: 8px 12px; font-weight: 700; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; }
 
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 
 .panel {
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-  padding: 12px 14px; margin-top: 12px; color: var(--muted); font-size: 12.5px; line-height: 1.55;
+  padding: 12px 14px; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.55;
 }
 
 .panel p { margin: 0 0 8px; }
 
 .panel p:last-child { margin-bottom: 0; }
 
-.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px 0 0; font-size: 12.5px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px 0 0; font-size: 14px; }
 
 .facts dt { color: var(--dim); }
 
@@ -322,7 +322,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .links { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 
-.links a { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--ink); }
+.links a { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 13px; color: var(--ink); }
 
 @media (hover: hover) {
   .links a:hover { background: var(--panel-2); }
@@ -332,9 +332,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chat { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
 
-.chat-head { padding: 11px 13px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; }
+.chat-head { padding: 11px 13px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
 
-.chat-head .state { margin-left: auto; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; font-weight: 400; }
+.chat-head .state { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; font-weight: 500; }
 
 /* unslop-anything-ignore status-dot — green means the room is live, grey means idle */
 .chat-head .d { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
@@ -345,7 +345,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .chat-frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #18181b; }
 
-.chat-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--dim); font-size: 12.5px; }
+.chat-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--dim); font-size: 14px; }
 
 /* ---------------- states ---------------- */
 
@@ -384,7 +384,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .sets { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 
-.sets li.muted { color: var(--dim); font-size: 12.5px; padding: 4px 0; }
+.sets li.muted { color: var(--dim); font-size: 14px; padding: 4px 0; }
 
 .set {
   display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
@@ -403,9 +403,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .set .set-body { min-width: 0; flex: 1; }
 
-.set .set-title { display: block; font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set .set-title { display: block; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.set .set-meta { font-size: 11.5px; color: var(--dim); }
+.set .set-meta { font-size: 12.5px; color: var(--dim); }
 
 .progress { cursor: pointer; }
 
@@ -418,7 +418,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: 5px;
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   padding: 2px 6px;
   min-width: 76px;
   cursor: pointer;
