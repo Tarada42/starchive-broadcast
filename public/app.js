@@ -722,7 +722,11 @@
     }
 
     const fromPath = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ""));
-    const initial = state.roster.find((d) => d.id === fromPath) || state.roster.find((d) => d.live) || state.roster[0];
+    // No DJ in the path: open a random DJ from the roster (a different one on each visit)
+    // instead of always falling back to the same entry in djs.json.
+    const initial =
+      state.roster.find((d) => d.id === fromPath) ||
+      state.roster[Math.floor(Math.random() * state.roster.length)];
     if (initial) select(initial.id);
   }
 
